@@ -54,6 +54,24 @@ def sample_panel_relations(states, masks, boxes, merged_grid, tile_box=None):
     return relations, owner
 
 
+def sample_completed_matrices(spatial, boxes, merged_grid):
+    """Eight completed matrices, each with context plus its own candidate.
+
+    Only valid for the verified one-native-tile-per-matrix protocol. Callers
+    must bind the cached grid/boxes to processor metadata and still validate
+    the actual projector output shape. No answer label enters this mapping.
+    """
+    if (spatial.states.shape != (8, 9, 16, 32)
+            or spatial.masks.shape[:2] != (16, 16)
+            or boxes.shape != (9, 4)):
+        raise ValueError('Expected candidate/panel/slot aligned spatial features')
+    pairs = []
+    for candidate, states in enumerate(spatial.states):
+        panel_order = list(range(8)) + [8 + candidate]
+        pairs.append(sample_panel_relations(states, spatial.masks[panel_order], boxes, merged_grid))
+    return torch.stack([p[0] for p in pairs]), torch.stack([p[1] >= 0 for p in pairs])
+
+
 class CachedFusion(nn.Module):
     """InternVL projector hook: lambda*v + (1-lambda)*RMS_matched(MLP(r)).
 
