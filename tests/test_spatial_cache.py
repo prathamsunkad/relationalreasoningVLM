@@ -124,3 +124,13 @@ def test_oversize_prefix_is_rejected_before_creating_files(make_cache, tmp_path)
     with pytest.raises(ValueError, match='exceeds byte allowance'):
         make_cache(merged_grid=(256, 256), max_storage_bytes=3 * 1024**2)
     assert not (tmp_path / 'spatial').exists()
+
+
+def test_historical_cache_is_never_used_as_spatial_destination(make_cache, tmp_path):
+    old = tmp_path / 'historical'
+    old.mkdir()
+    (old/'manifest.json').write_text('protected panel-mean cache')
+    with pytest.raises(ValueError, match='unrelated cache'):
+        make_cache(root=old)
+    assert {p.name for p in old.iterdir()} == {'manifest.json'}
+    assert (old/'manifest.json').read_text() == 'protected panel-mean cache'

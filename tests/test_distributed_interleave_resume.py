@@ -12,25 +12,32 @@ import torch.distributed as dist
 import torch.multiprocessing as mp
 
 from test_cached_interleave import CachedInterleave, optimizer, score, setup, train_lora
+from test_cached_fusion import setup as fusion_setup
+from cached_fusion import CachedFusion
 from pgmvlm.extensions.probe_diagnostics import tensor_digest
 from pgmvlm.plateau_stop import ConservativePlateau
 from tools import train_distributed_interleave as trainer
 
 
-def _worker(rank, rendezvous, directory, world):
+def _worker(rank, rendezvous, directory, world, design='interleave'):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     dist.init_process_group('gloo', init_method='file://' + rendezvous, rank=rank, world_size=world,
                             timeout=timedelta(seconds=120))
     connector = None
     try:
-        model, batch, bank, mask, backbone = setup()
+        if design == 'fusion':
+            model, batch, backbone, _, _, _, bank, mask = fusion_setup()
+        else:
+            model, batch, bank, mask, backbone = setup()
         train_lora(model)
-        connector = CachedInterleave(backbone, input_dim=32)
+        connector = (CachedFusion if design == 'fusion' else CachedInterleave)(backbone, input_dim=32)
         opt = optimizer(model, connector)
         for group, kind in zip(opt.param_groups, ['connector', 'lora']):
             group['kind'] = kind
         run = trainer.DistributedRun.__new__(trainer.DistributedRun)
+        run.design, run.control = design, False
+        run.fusion_grid = (2, 2)
         run.rank, run.world, run.device = rank, world, torch.device('cpu')
         run.model, run.connector, run.opt = model, connector, opt
         run.out = Path(directory)
@@ -124,6 +131,10 @@ class DistributedInterleaveResumeTests(unittest.TestCase):
         for world in (2, 4):
             with self.subTest(world=world), tempfile.TemporaryDirectory() as directory:
                 mp.spawn(_worker, args=(str(Path(directory)/'gloo-rendezvous'), directory, world), nprocs=world, join=True)
+
+    def test_fusion_serial_distributed_update_and_checkpoint_replay(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mp.spawn(_worker, args=(str(Path(directory)/'gloo-rendezvous'), directory, 2, 'fusion'), nprocs=2, join=True)
 
 
 if __name__ == '__main__':

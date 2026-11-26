@@ -1,4 +1,4 @@
-"""Two- or four-GPU, global-batch16 interleave with exact resume and cautious stopping."""
+"""Distributed interleave/fusion, global-batch16, exact resume and cautious stopping."""
 from __future__ import annotations
 import argparse
 import copy
@@ -128,7 +128,7 @@ class DistributedRun(Run):
         return dict(update=update+1, examples=(update+1)*16, phase='joint' if joint else 'connector_only',
                     loss=float(stats[0])/16, accuracy=float(stats[1])/16, cache_misses=int(stats[2]),
                     seconds=float(duration), gradient_norm=float(norm), gradient_groups=gradients,
-                    gain=float(self.connector.tok_gain.detach()), world_size=self.world,
+                    **self.connector_metrics(), world_size=self.world,
                     serial_verification=verify_serial, lr={g['kind']:g['lr'] for g in self.opt.param_groups})
 
     @torch.no_grad()
@@ -177,7 +177,7 @@ class DistributedRun(Run):
             def weights(folder):
                 self.model.save_pretrained(folder, safe_serialization=True)
                 save_file({n:t.detach().cpu().contiguous() for n,t in self.connector.state_dict().items()}, str(folder/'connector.safetensors'))
-                atomic_json(folder/'connector.json',dict(reference='relational/relvlm.py',mode='pool',tokens=1,input_dim=32))
+                atomic_json(folder/'connector.json',self.connector_config())
             state = dict(identity=self.identity, world_size=self.world, step=self.progress['update'],
                          progress=copy.deepcopy(self.progress), optimizer=self.opt.state_dict(), rng_by_rank=states,
                          stopper=self.stopper.state_dict(), best_checkpoint=self.progress['best_checkpoint'])
@@ -286,18 +286,20 @@ def run(plan, out, mode, seconds, resume):
         if runner.progress['update']%(4 if mode=='pilot' else 100)==0:runner.save()
         if rank==0:atomic_json(out/'progress.json',dict(**runner.progress,peak_gpu_bytes=torch.cuda.max_memory_allocated(),last_update=result))
     runner.save();runner.assert_synchronized()
+    runner.assert_teacher_frozen()
     unchanged=tensor_digest(runner.frozen)==runner.frozen_hash
     invalid=not unchanged or any(p.requires_grad or p.grad is not None for _,p in runner.frozen)
     if stop_vote(invalid,runner.device):raise RuntimeError('Frozen backbone changed or received gradients')
     complete=(runner.progress['update']==runner.total or runner.progress['early_stopped']) and not runner.progress['pending_validation']
     if mode=='pilot' and complete:
-        for key in ('global_batch16_serial_equivalence','joint_next_update_replay_exact','native_protocol_exact','candidate_permutation','teacher_cached_pool_parity'):
+        for key in ('global_batch16_serial_equivalence','joint_next_update_replay_exact','native_protocol_exact','candidate_permutation',runner.cache_parity_key()):
             if runner.pilot_checks.get(key) is not True:raise RuntimeError('Missing pilot check '+key)
         if tensor_digest(runner.lora)==runner.initial_lora_hash or (not runner.control and tensor_digest(list(runner.connector.named_parameters()))==runner.initial_connector_hash):
             raise RuntimeError('Pilot trainable parameters did not update')
     extracted=torch.tensor(runner.banks.extracted,device=runner.device);dist.all_reduce(extracted,op=dist.ReduceOp.SUM)
     summary=dict(complete=complete,passed=complete,mode=mode,plan_sha256=contract(plan),world_size=runner.world,
                  **runner.progress,frozen_weights_unchanged=True,cache_extracted_this_allocation=int(extracted),
+                 frozen_teacher_unchanged=True if runner.teacher is not None else None,
                  allocation_seconds=seconds-max(0,deadline-time.monotonic()),
                  stop_reason='validation_plateau' if runner.progress['early_stopped'] else ('one_epoch' if complete else 'allocation_boundary'))
     if mode=='pilot':
@@ -308,8 +310,7 @@ def run(plan, out, mode, seconds, resume):
     if rank==0:
         summary['new_cache_committed_questions']=runner.banks.committed_count()
         if runner.progress['update']==runner.total and mode=='train' and not runner.control:
-            if summary['new_cache_committed_questions']!=180000:raise RuntimeError('Incomplete feature cache after full epoch')
-            atomic_json(Path(plan['incremental_cache'])/'READY.json',dict(complete=True,new_training_questions=180000,reused_training_questions=60000,validation_questions=1000,total_questions=241000,identity=runner.banks.identity,old_cache=plan['cache_output']))
+            runner.publish_cache_completion(summary['new_cache_committed_questions'])
         atomic_json(out/'summary.json',summary)
         atomic_json(out/'progress.json',dict(**runner.progress,stop_reason=summary['stop_reason']))
     dist.barrier()

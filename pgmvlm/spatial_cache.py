@@ -64,6 +64,9 @@ class BoundedSpatialRelations:
         self.root = Path(root)
         if self.root.is_symlink():
             raise ValueError('Unsafe spatial cache root')
+        allowed = {'features', '.run.lock', 'spatial-contract.json', 'BOUNDED_CACHE.json'}
+        if self.root.exists() and any(p.name not in allowed for p in self.root.iterdir()):
+            raise ValueError('Refusing to mix spatial features with an existing unrelated cache')
         self.manifest = dict(schema=1, contract=contract,
             full_manifest_sha256=_digest(original_rows),
             validation_ids_sha256=_digest(sorted(validation_ids)),

@@ -30,6 +30,7 @@ class CachedTrainingResumeTests(unittest.TestCase):
                 patch.object(torch.cuda, 'set_rng_state_all'):
             # Skip GPU/data setup, but use the real save/restore implementation.
             run = trainer.Run.__new__(trainer.Run)
+            run.design = 'interleave'
             run.model, run.connector, run.opt = model, connector, opt
             run.out = Path(directory)
             run.plan = {'test': 'native-tiny-internvl'}

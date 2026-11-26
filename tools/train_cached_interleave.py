@@ -1,7 +1,8 @@
-"""Exact repository interleave, existing InternVL LoRA, on-demand frozen features.
+"""Repository interleave/fusion, existing InternVL LoRA, on-demand frozen features.
 
 One pass over a fixed 240k subset. The 60k cached prefix is visited first; missing
-features are computed only when a question is reached and committed in shards.
+features are computed only when reached. Fusion uses a separate bounded spatial
+cache; the historical interleave cache and default recipe remain unchanged.
 No scheduler actions. Pilot and training use the same optimizer/checkpoint path.
 """
 from __future__ import annotations
@@ -28,13 +29,17 @@ from safetensors.torch import save_file, load_file
 from peft import get_peft_model_state_dict, set_peft_model_state_dict
 from backbones import Backbone
 from cached_interleave import CachedInterleave
-from data import Collator, render_grid
-from pgmvlm.checkpoints import RunLock, atomic_json, commit, resume_checkpoint, pointer_for
+from cached_fusion import CachedFusion, sample_completed_matrices
+from relvlm import token_panel_coords
+from data import Collator, render_grid, grid_layout
+from pgmvlm.checkpoints import RunLock, atomic_json, commit, resume_checkpoint, pointer_for, sha256
 from pgmvlm.data import CandidateCollator, PROMPT_TEXT
 from pgmvlm.datasets import read_manifest
 from pgmvlm.incremental_relations import IncrementalRelations
 from pgmvlm.models import load_base, load_adapter, candidate_scores, ScoreTokens, set_train_mode
 from pgmvlm.pretrained_relations import FrozenRelations, checked
+from pgmvlm.spatial_relations import FrozenSpatialRelations
+from pgmvlm.spatial_cache import BoundedSpatialRelations
 from pgmvlm.extensions.probe_diagnostics import tensor_digest
 from pgmvlm.storage import require_headroom
 from tools.internvl_connector_pilot import candidate_item
@@ -101,20 +106,49 @@ def is_control(plan):
 class Run:
     def __init__(self, plan, out, mode, deadline, *, banks_factory=IncrementalRelations):
         self.plan, self.out, self.mode, self.deadline = plan, out, mode, deadline
+        self.design = plan.get('connector_design', 'interleave')
+        if self.design not in ('interleave', 'fusion'):
+            raise ValueError('Unsupported cached connector design')
+        if self.design == 'fusion' and (plan.get('no_fusion') or
+                plan.get('protocol', {}).get('crop_to_patches') is not True or
+                plan.get('protocol', {}).get('relation_tokens') != 0 or
+                plan.get('protocol', {}).get('rel_mode') != 'fusion'):
+            raise ValueError('Fusion requires an explicit zero-relation-token protocol')
         self.device = torch.device('cuda', torch.cuda.current_device())
         self.teacher = None
+        self.teacher_frozen_hash = None
         self.old, self.val, self.order = ordered_rows(plan)
         self.rows = {r['id']: r for r in self.order + self.val}
         self.images = Images(self.order + self.val, plan, capacity=8)
         self.control = is_control(plan)
+        if self.control and self.design == 'fusion':
+            raise ValueError('A separate fusion control campaign is not configured')
         if self.control:
             self.old_banks, self.banks = None, ZeroBanks()
         else:
             self.old_banks = Banks(plan['cache_output'], self.old + self.val, plan, capacity=4)
-            identity = contract({k: plan[k] for k in ('teacher_hashes', 'teacher_seed', 'full_train_manifest_sha256', 'val_manifest_sha256')})
-            self.banks = banks_factory(plan['incremental_cache'], identity, self.order + self.val,
-                self.old_banks, {r['id'] for r in self.old + self.val}, self.extract,
-                headroom=lambda root, **_: require_headroom(root, reserve_bytes=8*1024**3, reserve_files=300))
+            self.old_ids = {r['id'] for r in self.old + self.val}
+            identity_fields = {k: plan[k] for k in ('teacher_hashes', 'teacher_seed', 'full_train_manifest_sha256', 'val_manifest_sha256')}
+            if self.design == 'fusion':
+                self.fusion_grid = (16, 16)
+                self.fusion_boxes = torch.tensor(grid_layout(3, 3)[1], device=self.device, dtype=torch.float32)
+                owner, _ = token_panel_coords(self.fusion_boxes, *self.fusion_grid)
+                self.fusion_inside = (owner >= 0)[None].expand(8, -1)
+                sources = ('pgmvlm/spatial_relations.py', 'pgmvlm/pretrained_relations.py',
+                           'pgmvlm/panels.py', 'relational/cached_fusion.py', 'relational/relvlm.py')
+                identity_fields.update(feature_schema='spatial-grid-v1', native_grid=list(self.fusion_grid),
+                    native_pixel_shape=[8, 3, 448, 448], crop_to_patches=True,
+                    matrix_size=[520, 520], panel_boxes=self.fusion_boxes.cpu().tolist(),
+                    model_revision=plan['model_revision'], torch_version=str(torch.__version__),
+                    source_sha256={p: sha256(ROOT/p) for p in sources})
+                self.banks = BoundedSpatialRelations(plan['incremental_cache'], identity_fields,
+                    self.order + self.val, self.extract, validation_ids={r['id'] for r in self.val},
+                    merged_grid=self.fusion_grid, max_cached_questions=plan.get('fusion_cache_questions', 61000),
+                    max_storage_bytes=plan.get('fusion_cache_bytes', 20*1024**3), headroom=require_headroom)
+            else:
+                self.banks = banks_factory(plan['incremental_cache'], contract(identity_fields), self.order + self.val,
+                    self.old_banks, self.old_ids, self.extract,
+                    headroom=lambda root, **_: require_headroom(root, reserve_bytes=8*1024**3, reserve_files=300))
         if mode == 'pilot':
             offset = plan.get('pilot_uncached_start', 60000)
             self.train = self.order[:128] + self.order[offset:offset+128]
@@ -137,13 +171,15 @@ class Run:
         self.processor = processor
         self.bb = Backbone(self.model.get_base_model(), processor, family)
         self.st = ScoreTokens(processor.tokenizer)
-        self.connector = CachedInterleave(self.bb).to(device=self.device, dtype=torch.float32)
+        connector_class = CachedFusion if self.design == 'fusion' else CachedInterleave
+        self.connector = connector_class(self.bb).to(device=self.device, dtype=torch.float32)
         self.connector.branch_off = self.control      # control: the relation token is always zero
         self.native = CandidateCollator(processor, family, crop_to_patches=True)
         self.single_tile = CandidateCollator(processor, family, crop_to_patches=False)
-        # Keep the pretrained checkpoint's crop setting. Interleave has no
-        # spatial-map constraint and does not use Backbone.processor_kwargs().
-        self.collator = Collator(processor, {'crop_to_patches': True}, rel_tokens=1, rel_mode='pool', num_slots=16)
+        # Preserve the pretrained crop setting. Fusion additionally verifies
+        # one native tile per candidate instead of disabling native cropping.
+        self.collator = Collator(processor, {'crop_to_patches': True},
+                                rel_tokens=0 if self.design == 'fusion' else 1, rel_mode='pool', num_slots=16)
         self.frozen = [(n, p) for n, p in self.model.named_parameters() if 'lora_' not in n]
         self.frozen_hash = tensor_digest(self.frozen)
         groups = []
@@ -163,8 +199,59 @@ class Run:
         if self.teacher is None:
             # Lazy model construction must not perturb LoRA's dropout RNG.
             with torch.random.fork_rng(devices=[self.device.index or 0]):
-                self.teacher = FrozenRelations(self.plan['teacher_package'], self.plan['teacher_hashes'], device=self.device)
+                teacher_class = FrozenSpatialRelations if self.design == 'fusion' else FrozenRelations
+                self.teacher = teacher_class(self.plan['teacher_package'], self.plan['teacher_hashes'], device=self.device)
+            self.teacher_frozen_hash = tensor_digest(self.teacher_parameters())
+        if self.design == 'fusion':
+            spatial = self.teacher.extract_spatial(self.images[key], key, self.plan['teacher_seed'],
+                verify=not self.teacher.parity_verified,
+                expected_bank=self.old_banks[key] if key in self.old_ids else None)
+            features, inside = sample_completed_matrices(spatial, self.fusion_boxes, self.fusion_grid)
+            torch.testing.assert_close(inside, self.fusion_inside, rtol=0, atol=0)
+            return features[None].detach().cpu()
         return self.teacher.extract(self.images[key], key, self.plan['teacher_seed'], verify=not self.teacher.parity_verified)
+
+    def teacher_parameters(self):
+        return [(prefix+'.'+n, p) for prefix, module in (('encoder', self.teacher.encoder), ('scorer', self.teacher.scorer))
+                for n, p in module.named_parameters()]
+
+    def assert_teacher_frozen(self):
+        if self.teacher is not None:
+            params = self.teacher_parameters()
+            if (tensor_digest(params) != self.teacher_frozen_hash
+                    or any(p.requires_grad or p.grad is not None for _, p in params)):
+                raise RuntimeError('Frozen teacher changed or received gradients')
+
+    def connector_config(self):
+        if self.design == 'fusion':
+            return dict(reference='relational/relvlm.py', mode='fusion', tokens=0,
+                        input_dim=32, merged_grid=list(self.fusion_grid), initial_native_weight=.9)
+        return dict(reference='relational/relvlm.py', mode='pool', tokens=1, input_dim=32)
+
+    def connector_metrics(self):
+        if self.design == 'fusion':
+            return dict(fusion_native_weight=float(self.connector.lam().detach()))
+        return dict(gain=float(self.connector.tok_gain.detach()))
+
+    def cache_parity_key(self):
+        return 'teacher_cached_spatial_parity' if self.design == 'fusion' else 'teacher_cached_pool_parity'
+
+    def publish_cache_completion(self, cached):
+        if self.design == 'fusion':
+            expected = len(self.banks.cache.lookup)
+            if cached != expected:
+                raise RuntimeError('Completed fusion epoch lacks eligible spatial cache records')
+            atomic_json(Path(self.plan['incremental_cache'])/'BOUNDED_CACHE.json',
+                dict(eligible_cache_complete=True, cached_questions=cached,
+                     full_training_questions=len(self.train), validation_questions=len(self.validation),
+                     remaining_questions_computed_on_demand=True, identity=self.banks.identity))
+        else:
+            if cached != 180000:
+                raise RuntimeError('Incomplete feature cache after full epoch')
+            atomic_json(Path(self.plan['incremental_cache'])/'READY.json',
+                dict(complete=True,new_training_questions=180000,reused_training_questions=60000,
+                     validation_questions=1000,total_questions=241000,identity=self.banks.identity,
+                     old_cache=self.plan['cache_output']))
 
     def batch(self, row, permutation=None):
         item = candidate_item(row, self.plan)
@@ -177,6 +264,8 @@ class Run:
             seqs.append(dict(image=image, boxes=boxes, prompt=PROMPT_TEXT))
         batch = self.collator([dict(kind='cand', seqs=seqs, label=item['target'], id=row['id'])])
         batch['targets'] = torch.tensor([item['target']])
+        if self.design == 'fusion' and tuple(batch['pixel_values'].shape) != (8, 3, 448, 448):
+            raise ValueError('Fusion cache requires the verified one448x448 tile per candidate protocol')
         return batch, item
 
     def scores(self, row, permutation=None):
@@ -184,7 +273,9 @@ class Run:
         bank = self.banks[row['id']][0].to(self.device)
         if permutation is not None:
             bank = bank[permutation]
-        with self.connector.question(bank, batch['input_ids'].eq(self.bb.rel_id).to(self.device)):
+        mask = (self.fusion_inside if self.design == 'fusion'
+                else batch['input_ids'].eq(self.bb.rel_id).to(self.device))
+        with self.connector.question(bank, mask):
             return candidate_scores(self.model, batch, self.st, self.device, torch.bfloat16), batch['targets'].to(self.device)
 
     def phase(self, update):
@@ -231,7 +322,7 @@ class Run:
             raise RuntimeError('LoRA changed during connector-only warmup')
         return dict(update=update+1, examples=(update+1)*16, phase='joint' if joint else 'connector_only',
                     loss=loss_sum/16, accuracy=correct/16, gradient_norm=float(norm), gradient_groups=grads,
-                    gain=float(self.connector.tok_gain.detach()), seconds=time.monotonic()-start,
+                    **self.connector_metrics(), seconds=time.monotonic()-start,
                     cache_misses=self.banks.extracted-misses, lr={g['kind']:g['lr'] for g in self.opt.param_groups})
 
     @torch.no_grad()
@@ -257,7 +348,7 @@ class Run:
         def weights(folder):
             self.model.save_pretrained(folder, safe_serialization=True)
             save_file({n: t.detach().cpu().contiguous() for n,t in self.connector.state_dict().items()}, str(folder/'connector.safetensors'))
-            atomic_json(folder/'connector.json', dict(reference='relational/relvlm.py', mode='pool', tokens=1, input_dim=32))
+            atomic_json(folder/'connector.json', self.connector_config())
         state = dict(identity=self.identity, step=self.progress['update'], progress=copy.deepcopy(self.progress), optimizer=self.opt.state_dict(),
                      torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state_all(), best_checkpoint=self.progress['best_checkpoint'])
         return commit(self.out, tag, weights, state=state if tag=='last' else None,
@@ -303,8 +394,16 @@ class Run:
         torch.testing.assert_close(permuted, original[:,perm], rtol=1e-5, atol=1e-5)
         if not self.control:          # control: no teacher features exist to compare
             fresh = self.extract(row['id'])
-            torch.testing.assert_close(fresh.mean(2), self.banks[row['id']].mean(2), rtol=1e-5, atol=1e-5)
-        return dict(native_protocol_exact=True, candidate_permutation=True, teacher_cached_pool_parity=True,
+            torch.testing.assert_close(fresh, self.banks[row['id']], rtol=1e-5, atol=1e-5)
+        if self.design == 'fusion':
+            was_off = self.connector.branch_off
+            self.connector.branch_off = True
+            try:
+                disabled, _ = self.scores(row)
+                torch.testing.assert_close(disabled, native_scores, rtol=0, atol=0)
+            finally:
+                self.connector.branch_off = was_off
+        return dict(native_protocol_exact=True, candidate_permutation=True, **{self.cache_parity_key():True},
                     crop_true_false_pixels_identical=pixel_equal, crop_true_shape=list(native['pixel_values'].shape),
                     crop_false_shape=list(single['pixel_values'].shape), preserved_crop_to_patches=True,
                     reference_connector=True, original_token_embedding_path=True)
@@ -390,18 +489,20 @@ def main(plan, out, mode, seconds, resume):
             atomic_json(out/'progress.json',dict(**run.progress,cache_extracted_this_allocation=run.banks.extracted,
                         peak_gpu_bytes=torch.cuda.max_memory_allocated(),last_update=result))
         run.save()
+        run.assert_teacher_frozen()
         frozen_unchanged=tensor_digest(run.frozen)==run.frozen_hash
         if not frozen_unchanged or any(p.grad is not None or p.requires_grad for _,p in run.frozen):
             raise RuntimeError('Frozen backbone changed or received parameter gradients')
         complete=run.progress['update']==run.total and not run.progress['pending_validation']
         if mode=='pilot' and complete:
             checks=json.loads((out/'checks.json').read_text())
-            for key in ('joint_next_update_replay_exact','native_protocol_exact','candidate_permutation','teacher_cached_pool_parity'):
+            for key in ('joint_next_update_replay_exact','native_protocol_exact','candidate_permutation',run.cache_parity_key()):
                 if checks.get(key) is not True: raise RuntimeError('Missing pilot gate: '+key)
             if tensor_digest(run.lora)==run.initial_lora_hash or tensor_digest(list(run.connector.named_parameters()))==run.initial_connector_hash:
                 raise RuntimeError('Pilot parameters did not update')
         summary=dict(complete=complete,passed=complete,mode=mode,plan_sha256=contract(plan),
                      **run.progress,frozen_weights_unchanged=frozen_unchanged,
+                     frozen_teacher_unchanged=True if run.teacher is not None else None,
                      peak_gpu_bytes=torch.cuda.max_memory_allocated(),cache_extracted_this_allocation=run.banks.extracted)
         if mode=='pilot':
             for label,select in [('cached_joint',lambda m:m['phase']=='joint' and m['cache_misses']==0),
@@ -409,11 +510,9 @@ def main(plan, out, mode, seconds, resume):
                 chosen=[m for m in metrics if select(m)]
                 summary[label+'_questions_per_second']=16*len(chosen)/sum(m['seconds'] for m in chosen) if chosen else None
         if complete and mode=='train' and not run.control:
-            cached=sum(len(run.banks._read_pointer(i)['ids']) if run.banks._read_pointer(i) else 0 for i in range(len(run.banks.blocks)))
-            if cached!=180000: raise RuntimeError('Completed epoch has an incomplete incremental feature cache')
-            atomic_json(Path(plan['incremental_cache'])/'READY.json',dict(complete=True,new_training_questions=cached,
-                        reused_training_questions=60000,validation_questions=1000,total_questions=241000,
-                        identity=run.banks.identity,old_cache=plan['cache_output']))
+            cached = (run.banks.committed_count() if run.design == 'fusion' else
+                sum(len(run.banks._read_pointer(i)['ids']) if run.banks._read_pointer(i) else 0 for i in range(len(run.banks.blocks))))
+            run.publish_cache_completion(cached)
         atomic_json(out/'summary.json',summary)
         if not complete: raise SystemExit(75)
 
