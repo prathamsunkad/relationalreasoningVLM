@@ -40,8 +40,8 @@ do not silently convert them into a new capacity or insertion-depth sweep.
    recipe: 500 connector-only updates, then connector plus existing LoRA.
    The base VLM and teacher remain frozen throughout. This is a stated
    implementation choice to keep the recipe comparable, not a new frozen-only
-   sweep. The recovered interface currently freezes LoRA, so shared-trainer
-   adaptation and joint-training tests are still required before GPU use.
+   sweep. The shared trainer now supports this schedule; the default historical
+   install interface still rejects trainable LoRA unless explicitly enabled.
 3. **Duration:** at most 6,000 optimizer updates per design (96,000 question
    exposures at global batch 16), or the existing conservative validation
    plateau rule, whichever comes first. Review progress at 5,000–5,500;
@@ -69,10 +69,21 @@ causality and exact next-update replay. Local libraries were torch 2.5.1,
 transformers 5.1.0 and peft 0.18.1. These are correctness results, not evidence
 that either connector learns PGM or improves validation accuracy.
 
-Wire the selected mechanisms into the shared
-training/checkpoint/cache path without duplicating the trainer. Add tests for
-the selected trainability policy, distributed versus serial updates, and exact
-disk/RNG replay. Then run the actual-weight pilot on the production GPU runtime,
+`relational/cached_reader_memory.py` now wraps the original controller for the
+shared Run/DistributedRun path. The connector is saved separately from the VLM
+and LoRA; native forwards outside a question context are unchanged. No relation
+placeholder tokens are inserted. Both designs share the existing optimizer,
+warmup/joint schedule, candidate CE, cache, checkpoint and stopping logic.
+
+November 28 local tests additionally verify both mechanisms with real tiny
+InternVL and trainable LoRA: exact initial/disabled native scores, connector-only
+warmup, joint updates, frozen-base integrity, candidate permutations, cleanup,
+disk/optimizer/RNG replay, and two-process versus serial gradients and next
+updates. The distributed test initially stopped during restricted OpenMP shared
+memory initialization, then passed with shared-memory access. These checks do
+not establish production GPU correctness or PGM performance.
+
+Next run the actual-weight pilot on the production GPU runtime,
 checking teacher/cache identity, candidate permutations, disabled native parity,
 frozen-weight integrity, finite gradients and real parameter changes. Submit
 formal training only after those gates pass and earlier reservations release.

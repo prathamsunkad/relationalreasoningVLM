@@ -30,6 +30,7 @@ from peft import get_peft_model_state_dict, set_peft_model_state_dict
 from backbones import Backbone
 from cached_interleave import CachedInterleave
 from cached_fusion import CachedFusion, sample_completed_matrices
+from cached_reader_memory import CachedReaderMemory
 from relvlm import token_panel_coords
 from data import Collator, render_grid, grid_layout
 from pgmvlm.checkpoints import RunLock, atomic_json, commit, resume_checkpoint, pointer_for, sha256
@@ -107,8 +108,13 @@ class Run:
     def __init__(self, plan, out, mode, deadline, *, banks_factory=IncrementalRelations):
         self.plan, self.out, self.mode, self.deadline = plan, out, mode, deadline
         self.design = plan.get('connector_design', 'interleave')
-        if self.design not in ('interleave', 'fusion'):
+        if self.design not in ('interleave', 'fusion', 'reader', 'kv_memory'):
             raise ValueError('Unsupported cached connector design')
+        if self.design in ('reader','kv_memory') and (
+                plan.get('protocol',{}).get('crop_to_patches') is not True or
+                plan.get('protocol',{}).get('relation_tokens')!=0 or
+                plan.get('protocol',{}).get('rel_mode')!=self.design):
+            raise ValueError('Reader/KV require an explicit native zero-placeholder protocol')
         if self.design == 'fusion' and (plan.get('no_fusion') or
                 plan.get('protocol', {}).get('crop_to_patches') is not True or
                 plan.get('protocol', {}).get('relation_tokens') != 0 or
@@ -121,8 +127,8 @@ class Run:
         self.rows = {r['id']: r for r in self.order + self.val}
         self.images = Images(self.order + self.val, plan, capacity=8)
         self.control = is_control(plan)
-        if self.control and self.design == 'fusion':
-            raise ValueError('A separate fusion control campaign is not configured')
+        if self.control and self.design != 'interleave':
+            raise ValueError('A separate control campaign is not configured for this design')
         if self.control:
             self.old_banks, self.banks = None, ZeroBanks()
         else:
@@ -171,15 +177,19 @@ class Run:
         self.processor = processor
         self.bb = Backbone(self.model.get_base_model(), processor, family)
         self.st = ScoreTokens(processor.tokenizer)
-        connector_class = CachedFusion if self.design == 'fusion' else CachedInterleave
-        self.connector = connector_class(self.bb).to(device=self.device, dtype=torch.float32)
+        if self.design in ('reader','kv_memory'):
+            self.connector=CachedReaderMemory(self.bb,self.design,**plan['reader_memory'])
+        else:
+            connector_class = CachedFusion if self.design == 'fusion' else CachedInterleave
+            self.connector = connector_class(self.bb)
+        self.connector=self.connector.to(device=self.device,dtype=torch.float32)
         self.connector.branch_off = self.control      # control: the relation token is always zero
         self.native = CandidateCollator(processor, family, crop_to_patches=True)
         self.single_tile = CandidateCollator(processor, family, crop_to_patches=False)
         # Preserve the pretrained crop setting. Fusion additionally verifies
         # one native tile per candidate instead of disabling native cropping.
         self.collator = Collator(processor, {'crop_to_patches': True},
-                                rel_tokens=0 if self.design == 'fusion' else 1, rel_mode='pool', num_slots=16)
+                                rel_tokens=1 if self.design == 'interleave' else 0, rel_mode='pool', num_slots=16)
         self.frozen = [(n, p) for n, p in self.model.named_parameters() if 'lora_' not in n]
         self.frozen_hash = tensor_digest(self.frozen)
         groups = []
@@ -223,12 +233,20 @@ class Run:
                 raise RuntimeError('Frozen teacher changed or received gradients')
 
     def connector_config(self):
+        if self.design in ('reader','kv_memory'):
+            return dict(reference='pgmvlm/extensions/internvl_connectors.py',
+                        mode=self.design,tokens=0,**self.connector.core.spec)
         if self.design == 'fusion':
             return dict(reference='relational/relvlm.py', mode='fusion', tokens=0,
                         input_dim=32, merged_grid=list(self.fusion_grid), initial_native_weight=.9)
         return dict(reference='relational/relvlm.py', mode='pool', tokens=1, input_dim=32)
 
     def connector_metrics(self):
+        if self.design in ('reader','kv_memory'):
+            result=dict(correction_rms_cap=self.connector.core.cap)
+            if self.design=='kv_memory':
+                result['kv_gate']=float(torch.tanh(self.connector.core.gate).detach())
+            return result
         if self.design == 'fusion':
             return dict(fusion_native_weight=float(self.connector.lam().detach()))
         return dict(gain=float(self.connector.tok_gain.detach()))
@@ -273,8 +291,8 @@ class Run:
         bank = self.banks[row['id']][0].to(self.device)
         if permutation is not None:
             bank = bank[permutation]
-        mask = (self.fusion_inside if self.design == 'fusion'
-                else batch['input_ids'].eq(self.bb.rel_id).to(self.device))
+        mask = (self.fusion_inside if self.design == 'fusion' else
+                batch['input_ids'].eq(self.bb.rel_id).to(self.device) if self.design=='interleave' else None)
         with self.connector.question(bank, mask):
             return candidate_scores(self.model, batch, self.st, self.device, torch.bfloat16), batch['targets'].to(self.device)
 
@@ -390,12 +408,14 @@ class Run:
         torch.testing.assert_close(candidate_scores(self.model, ref, self.st, self.device, torch.bfloat16),native_scores,rtol=0,atol=0)
         perm = [6,2,0,7,3,5,1,4]
         original, _ = self.scores(row)
+        if self.design in ('reader','kv_memory'):
+            torch.testing.assert_close(original,native_scores,rtol=0,atol=0)
         permuted, _ = self.scores(row, perm)
         torch.testing.assert_close(permuted, original[:,perm], rtol=1e-5, atol=1e-5)
         if not self.control:          # control: no teacher features exist to compare
             fresh = self.extract(row['id'])
             torch.testing.assert_close(fresh, self.banks[row['id']], rtol=1e-5, atol=1e-5)
-        if self.design == 'fusion':
+        if self.design in ('fusion','reader','kv_memory'):
             was_off = self.connector.branch_off
             self.connector.branch_off = True
             try:
@@ -404,6 +424,7 @@ class Run:
             finally:
                 self.connector.branch_off = was_off
         return dict(native_protocol_exact=True, candidate_permutation=True, **{self.cache_parity_key():True},
+                    initial_native_parity=self.design in ('reader','kv_memory'),
                     crop_true_false_pixels_identical=pixel_equal, crop_true_shape=list(native['pixel_values'].shape),
                     crop_false_shape=list(single['pixel_values'].shape), preserved_crop_to_patches=True,
                     reference_connector=True, original_token_embedding_path=True)

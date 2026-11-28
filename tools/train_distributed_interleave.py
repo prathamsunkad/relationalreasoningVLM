@@ -301,6 +301,8 @@ def run(plan, out, mode, seconds, resume, max_updates=None):
     if mode=='pilot' and complete:
         for key in ('global_batch16_serial_equivalence','joint_next_update_replay_exact','native_protocol_exact','candidate_permutation',runner.cache_parity_key()):
             if runner.pilot_checks.get(key) is not True:raise RuntimeError('Missing pilot check '+key)
+        if runner.design in ('reader','kv_memory') and runner.pilot_checks.get('initial_native_parity') is not True:
+            raise RuntimeError('Reader/KV initialization must preserve native scores exactly')
         if tensor_digest(runner.lora)==runner.initial_lora_hash or (not runner.control and tensor_digest(list(runner.connector.named_parameters()))==runner.initial_connector_hash):
             raise RuntimeError('Pilot trainable parameters did not update')
     extracted=torch.tensor(runner.banks.extracted,device=runner.device);dist.all_reduce(extracted,op=dist.ReduceOp.SUM)

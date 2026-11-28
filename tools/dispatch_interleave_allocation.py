@@ -1,4 +1,4 @@
-"""Run epoch6, then epoch4 inside one allocation; never submit scheduler jobs.
+"""Run one ordered connector comparison inside an allocation; never submit jobs.
 
 Only stdlib is imported here: each torchrun child owns GPU initialization and
 teardown. A time-limited training child must leave advancing resumable state.
@@ -81,8 +81,9 @@ def dispatch(campaign_path, source, seconds, mode, *, runner=None, clock=None):
     if max_updates is not None and (type(max_updates) is not int or max_updates < 1):
         raise ValueError('Invalid max_updates execution limit')
     entries = campaign.get("models", [])
-    if [entry.get("name") for entry in entries] != ["epoch6", "epoch4"]:
-        raise ValueError("Campaign must run epoch6 then epoch4 exactly once")
+    names=[entry.get('name') for entry in entries]
+    if names not in (["epoch6", "epoch4"], ["reader", "kv_memory"]):
+        raise ValueError("Campaign must run epoch6 then epoch4, or reader then kv_memory, exactly once")
     models = []
     for entry in entries:
         plan_path = Path(entry["plan"])
@@ -165,8 +166,7 @@ def dispatch(campaign_path, source, seconds, mode, *, runner=None, clock=None):
                     raise RuntimeError("Pilot did not complete all correctness checks: " + name)
                 if not checkpoint.exists() or after["update"] <= previous_update:
                     raise RuntimeError("Incomplete training did not produce an advancing checkpoint: " + name)
-                # Epoch6 retains priority; epoch4 cannot start after an incomplete
-                # epoch6, even if the child happened to return early.
+                # Preserve arm order even if an incomplete child returns early.
                 state["status"] = "checkpointed_needs_continuation"
                 atomic_json(root / "campaign-progress.json", state)
                 atomic_json(root / "campaign-summary.json", state)

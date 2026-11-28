@@ -28,6 +28,13 @@ class CandidateConnector(Connector):
 class InternVLController(Controller):
     """Same three interfaces as LFM, using native Qwen3 normalization and RoPE."""
 
+    def remove(self):
+        for handle in self.handles:
+            handle.remove()
+        self.handles=[]; self.bank=None; self.context=None
+        if getattr(self.base, 'pretrained_connector', None) is self.module:
+            delattr(self.base, 'pretrained_connector')
+
     def prepare(self, model, args, kwargs):
         self.context = None
         if not self.enabled:
@@ -127,12 +134,13 @@ class InternVLController(Controller):
         return result
 
 
-def install(base, design, layer_index=8, **options):
+def install(base, design, layer_index=8, *, trainable_lora=False, register_module=True, **options):
     cfg = base.config
     if cfg.model_type != 'internvl' or cfg.text_config.model_type != 'qwen3':
         raise ValueError('Requires native InternVL with Qwen3 language backbone')
-    if any(p.requires_grad for p in base.parameters()):
-        raise ValueError('Freeze the entire VLM and existing LoRA first')
+    if any(p.requires_grad and not (trainable_lora and 'lora_' in n)
+           for n,p in base.named_parameters()):
+        raise ValueError('Freeze the original VLM; LoRA requires explicit trainable_lora permission')
     if any(hasattr(base, n) for n in ('pretrained_connector', 'staged_abstractor', 'relation_probe', 'abstractor_plugin')):
         raise ValueError('Remove existing extensions first')
     text = cfg.text_config
@@ -143,5 +151,6 @@ def install(base, design, layer_index=8, **options):
     module = CandidateConnector(design, text.hidden_size, text.num_key_value_heads,
         text.head_dim, **options).to(device=next(base.parameters()).device, dtype=torch.float32)
     module.spec['layer_index'] = layer_index if design != 'tokens' else None
-    base.add_module('pretrained_connector', module)
+    if register_module:
+        base.add_module('pretrained_connector', module)
     return InternVLController(base, module, layer_index)

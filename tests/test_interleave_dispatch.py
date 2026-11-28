@@ -172,6 +172,19 @@ class DispatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'max_updates'):
                 self.go(lambda *_a, **_k:self.fail('unexpected child'))
 
+    def test_reader_then_memory_uses_same_dispatch_and_cap(self):
+        entries=[];plans={}
+        for previous,name in zip(('epoch6','epoch4'),('reader','kv_memory')):
+            plans[name]=self.plans[previous]
+            path=self.root/(name+'.json');path.write_text(json.dumps(plans[name]))
+            entries.append(dict(name=name,plan=str(path)))
+        self.plans=plans
+        self.campaign.write_text(json.dumps(dict(models=entries,execution_limits={'max_updates':6000})))
+        result=self.go(self.runner())
+        self.assertEqual([x['model'] for x in result['invocations']],['reader','kv_memory'])
+        self.assertTrue(result['complete'])
+        self.assertTrue(all('--max-updates' in command for command in self.calls))
+
 
 if __name__ == '__main__':
     unittest.main()

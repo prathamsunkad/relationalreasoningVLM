@@ -14,6 +14,7 @@ import torch.multiprocessing as mp
 from test_cached_interleave import CachedInterleave, optimizer, score, setup, train_lora
 from test_cached_fusion import setup as fusion_setup
 from cached_fusion import CachedFusion
+from cached_reader_memory import CachedReaderMemory
 from pgmvlm.extensions.probe_diagnostics import tensor_digest
 from pgmvlm.plateau_stop import ConservativePlateau
 from tools import train_distributed_interleave as trainer
@@ -31,7 +32,11 @@ def _worker(rank, rendezvous, directory, world, design='interleave'):
         else:
             model, batch, bank, mask, backbone = setup()
         train_lora(model)
-        connector = (CachedFusion if design == 'fusion' else CachedInterleave)(backbone, input_dim=32)
+        if design in ('reader','kv_memory'):
+            connector=CachedReaderMemory(backbone,design,layer_index=1,width=16,heads=4)
+            mask=None
+        else:
+            connector = (CachedFusion if design == 'fusion' else CachedInterleave)(backbone, input_dim=32)
         opt = optimizer(model, connector)
         for group, kind in zip(opt.param_groups, ['connector', 'lora']):
             group['kind'] = kind
@@ -135,6 +140,11 @@ class DistributedInterleaveResumeTests(unittest.TestCase):
     def test_fusion_serial_distributed_update_and_checkpoint_replay(self):
         with tempfile.TemporaryDirectory() as directory:
             mp.spawn(_worker, args=(str(Path(directory)/'gloo-rendezvous'), directory, 2, 'fusion'), nprocs=2, join=True)
+
+    def test_reader_memory_serial_distributed_update_and_checkpoint_replay(self):
+        for design in ('reader','kv_memory'):
+            with self.subTest(design=design),tempfile.TemporaryDirectory() as directory:
+                mp.spawn(_worker,args=(str(Path(directory)/'gloo-rendezvous'),directory,2,design),nprocs=2,join=True)
 
 
 if __name__ == '__main__':
