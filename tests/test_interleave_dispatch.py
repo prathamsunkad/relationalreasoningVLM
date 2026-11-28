@@ -153,6 +153,25 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'epoch6 then epoch4'):
             self.go(lambda *_a, **_k: self.fail('unexpected child'))
 
+    def test_cap_applies_to_formal_children_but_never_shortens_pilot(self):
+        data=json.loads(self.campaign.read_text())
+        data['execution_limits']={'max_updates':6000}
+        self.campaign.write_text(json.dumps(data))
+        self.go(self.runner(mode='pilot'), mode='pilot', seconds=1500)
+        self.assertTrue(all('--max-updates' not in command for command in self.calls))
+        self.calls.clear()
+        self.go(self.runner())
+        self.assertEqual(len(self.calls),2)
+        self.assertTrue(all(command[command.index('--max-updates')+1]=='6000' for command in self.calls))
+
+    def test_invalid_cap_fails_before_launch(self):
+        data=json.loads(self.campaign.read_text())
+        for cap in (0,-1,True,'6000'):
+            data['execution_limits']={'max_updates':cap}
+            self.campaign.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,'max_updates'):
+                self.go(lambda *_a, **_k:self.fail('unexpected child'))
+
 
 if __name__ == '__main__':
     unittest.main()

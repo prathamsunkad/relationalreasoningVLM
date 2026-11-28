@@ -1,8 +1,9 @@
 # Reader and KV-memory follow-ups
 
-Preparation only. Epoch-4 interleaving and the two fusion arms retain priority.
-No reader or KV-memory GPU job has been submitted. Checkpoint choice and whether
-to keep the existing LoRA frozen still need a user decision before submission.
+Epoch-4 interleaving and the two fusion arms retain priority. No reader or
+KV-memory GPU job has been submitted. On November 28 the user selected the
+original epoch-6 checkpoint only for these two follow-ups, after ending the
+earlier comparison arms within approximately 5,000–6,000 updates.
 
 ## Recovered implementations
 
@@ -30,18 +31,29 @@ index 8 (the ninth block). They yield **800,576** reader parameters and
 **535,105** KV-memory parameters. Preserve these as explicit provisional values;
 do not silently convert them into a new capacity or insertion-depth sweep.
 
-## Submission decisions still open
+## Selected follow-up plan (November 28)
 
-1. **Starting adapter:** original epoch-6, original epoch-4, or both. Always use
+1. **Starting adapter:** original epoch-6 only. Always use
    the standalone LoRA checkpoint and a fresh connector, never a trained
    interleaving/fusion connector.
-2. **Training policy:** the recovered interface currently requires both the
-   base VLM and existing LoRA frozen. Alternatively, the user can select the
-   interleaving/fusion recipe: 500 connector-only updates, then connector plus
-   existing LoRA. This needs an explicit shared-trainer adaptation and joint
-   training tests; installation checks alone do not implement that schedule.
+2. **Training policy:** preserve the current interleaving/fusion comparison
+   recipe: 500 connector-only updates, then connector plus existing LoRA.
+   The base VLM and teacher remain frozen throughout. This is a stated
+   implementation choice to keep the recipe comparable, not a new frozen-only
+   sweep. The recovered interface currently freezes LoRA, so shared-trainer
+   adaptation and joint-training tests are still required before GPU use.
+3. **Duration:** at most 6,000 optimizer updates per design (96,000 question
+   exposures at global batch 16), or the existing conservative validation
+   plateau rule, whichever comes first. Review progress at 5,000–5,500;
+   preserve the minimum-CE checkpoint and stop unpromising runs rather than
+   extending to a full 240k pass. This is an execution limit, not evidence of
+   convergence. Preserve the original 15,000-update LR horizon for comparison.
+4. **Order:** finish fusion from epochs 6 and 4, then reader on epoch 6,
+   then KV memory on epoch 6. Prepare/test the two new mechanisms while fusion
+   runs. Each needs its actual-weight correctness pilot before formal training;
+   fit pilot and training reservations inside the remaining shared budget.
 
-Whichever policy is chosen, preserve the fixed 240k subset/order, 1k validation
+Preserve the fixed 240k subset/order, 1k validation
 IDs, native completed-matrix images and prompt, Yes-minus-No candidate scores,
 eight-way CE, global question batch 16, minimum validation-CE selection and the
 authorized stopping/budget limits. New reader/KV-memory plans should explicitly
@@ -57,7 +69,7 @@ causality and exact next-update replay. Local libraries were torch 2.5.1,
 transformers 5.1.0 and peft 0.18.1. These are correctness results, not evidence
 that either connector learns PGM or improves validation accuracy.
 
-After the two policy decisions, wire the selected mechanisms into the shared
+Wire the selected mechanisms into the shared
 training/checkpoint/cache path without duplicating the trainer. Add tests for
 the selected trainability policy, distributed versus serial updates, and exact
 disk/RNG replay. Then run the actual-weight pilot on the production GPU runtime,

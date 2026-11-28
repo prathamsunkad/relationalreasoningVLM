@@ -76,6 +76,10 @@ def dispatch(campaign_path, source, seconds, mode, *, runner=None, clock=None):
         raise ValueError("Invalid allocation mode or runtime budget")
     campaign_path, source = Path(campaign_path).resolve(), Path(source).resolve()
     campaign = json.loads(campaign_path.read_text())
+    limits = campaign.get('execution_limits', {})
+    max_updates = limits.get('max_updates')
+    if max_updates is not None and (type(max_updates) is not int or max_updates < 1):
+        raise ValueError('Invalid max_updates execution limit')
     entries = campaign.get("models", [])
     if [entry.get("name") for entry in entries] != ["epoch6", "epoch4"]:
         raise ValueError("Campaign must run epoch6 then epoch4 exactly once")
@@ -137,6 +141,8 @@ def dispatch(campaign_path, source, seconds, mode, *, runner=None, clock=None):
                        "--seconds", str(remaining)]
             if mode == "train" and checkpoint.exists():
                 command.append("--resume")
+            if mode == "train" and max_updates is not None:
+                command.extend(["--max-updates", str(max_updates)])
             invocation = dict(model=name, command=command, previous_update=previous_update,
                               remaining_seconds=remaining, status="running")
             state["invocations"].append(invocation)

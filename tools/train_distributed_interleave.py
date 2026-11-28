@@ -24,6 +24,7 @@ from pgmvlm.distributed_relations import ConcurrentRelations
 from pgmvlm.distributed_training import question_rng, sum_gradients, stop_vote
 from pgmvlm.extensions.probe_diagnostics import tensor_digest
 from pgmvlm.plateau_stop import ConservativePlateau
+from pgmvlm.execution_limits import effective_update_limit, completion_status
 from pgmvlm.storage import require_headroom
 
 STOP = False
@@ -204,10 +205,12 @@ class DistributedRun(Run):
         self.assert_synchronized()
 
 
-def run(plan, out, mode, seconds, resume):
+def run(plan, out, mode, seconds, resume, max_updates=None):
     rank = dist.get_rank()
     if mode=='pilot' and resume:
         raise ValueError('Retry a pilot in a fresh directory')
+    if mode=='pilot' and max_updates is not None:
+        raise ValueError('An execution cap must not shorten correctness pilots')
     if rank==0:
         require_headroom(out, reserve_bytes=8*1024**3, reserve_files=2000)
         if mode=='train':
@@ -223,6 +226,9 @@ def run(plan, out, mode, seconds, resume):
     dist.barrier()
     deadline=time.monotonic()+seconds
     runner=DistributedRun(plan,out,mode,deadline)
+    # Keep runner.total (and therefore the original cosine LR schedule) intact.
+    # The cap bounds this attempt, not the dataset or checkpoint resume contract.
+    update_limit=effective_update_limit(runner.total,max_updates)
     runner.assert_synchronized()
     if resume:
         runner.restore()
@@ -259,7 +265,7 @@ def run(plan, out, mode, seconds, resume):
                     if rank==0:append(out/'stopping-curve.jsonl',decision)
             runner.save()
             if not val['complete']:break
-        if runner.progress['early_stopped'] or runner.progress['update']>=runner.total:break
+        if runner.progress['early_stopped'] or runner.progress['update']>=update_limit:break
         if runner.stopped():break
         u=runner.progress['update']
         result=runner.step(u,verify_serial=mode=='pilot' and u==runner.frozen_steps)
@@ -281,7 +287,7 @@ def run(plan, out, mode, seconds, resume):
         runner.progress.update(update=u+1,examples=(u+1)*16)
         if rank==0:append(out/'learning-curve.jsonl',result)
         metrics.append(result)
-        if runner.progress['update']%(4 if mode=='pilot' else 500)==0 or runner.progress['update']==runner.total:
+        if runner.progress['update']%(4 if mode=='pilot' else 500)==0 or runner.progress['update']==update_limit:
             runner.progress['pending_validation']=True
         if runner.progress['update']%(4 if mode=='pilot' else 100)==0:runner.save()
         if rank==0:atomic_json(out/'progress.json',dict(**runner.progress,peak_gpu_bytes=torch.cuda.max_memory_allocated(),last_update=result))
@@ -290,18 +296,19 @@ def run(plan, out, mode, seconds, resume):
     unchanged=tensor_digest(runner.frozen)==runner.frozen_hash
     invalid=not unchanged or any(p.requires_grad or p.grad is not None for _,p in runner.frozen)
     if stop_vote(invalid,runner.device):raise RuntimeError('Frozen backbone changed or received gradients')
-    complete=(runner.progress['update']==runner.total or runner.progress['early_stopped']) and not runner.progress['pending_validation']
+    completion=completion_status(runner.progress,runner.total,update_limit)
+    complete=completion['complete']
     if mode=='pilot' and complete:
         for key in ('global_batch16_serial_equivalence','joint_next_update_replay_exact','native_protocol_exact','candidate_permutation',runner.cache_parity_key()):
             if runner.pilot_checks.get(key) is not True:raise RuntimeError('Missing pilot check '+key)
         if tensor_digest(runner.lora)==runner.initial_lora_hash or (not runner.control and tensor_digest(list(runner.connector.named_parameters()))==runner.initial_connector_hash):
             raise RuntimeError('Pilot trainable parameters did not update')
     extracted=torch.tensor(runner.banks.extracted,device=runner.device);dist.all_reduce(extracted,op=dist.ReduceOp.SUM)
-    summary=dict(complete=complete,passed=complete,mode=mode,plan_sha256=contract(plan),world_size=runner.world,
+    summary=dict(**completion,passed=complete,mode=mode,plan_sha256=contract(plan),world_size=runner.world,
                  **runner.progress,frozen_weights_unchanged=True,cache_extracted_this_allocation=int(extracted),
                  frozen_teacher_unchanged=True if runner.teacher is not None else None,
                  allocation_seconds=seconds-max(0,deadline-time.monotonic()),
-                 stop_reason='validation_plateau' if runner.progress['early_stopped'] else ('one_epoch' if complete else 'allocation_boundary'))
+                 execution_max_updates=max_updates)
     if mode=='pilot':
         for label,condition in [('cached_joint',lambda m:m['phase']=='joint' and m['cache_misses']==0 and not m['serial_verification']),
                                 ('uncached_joint',lambda m:m['phase']=='joint' and m['cache_misses']>0 and not m['serial_verification'])]:
@@ -320,6 +327,7 @@ def run(plan, out, mode, seconds, resume):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',required=True);p.add_argument('--output',required=True)
     p.add_argument('--mode',choices=['pilot','train'],required=True);p.add_argument('--seconds',type=int,required=True);p.add_argument('--resume',action='store_true')
+    p.add_argument('--max-updates',type=int,help='Stop after validation at this update; preserve plan/LR horizon')
     args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not torch.cuda.is_available():raise RuntimeError('Requires GPU allocation')
     if args.seconds<300:raise ValueError('Insufficient runtime reserve')
@@ -334,7 +342,7 @@ def main():
     try:
         with RunLock(out,enabled=rank==0),RunLock(plan['incremental_cache'],enabled=rank==0):
             dist.barrier()
-            complete=run(plan,out,args.mode,args.seconds,args.resume)
+            complete=run(plan,out,args.mode,args.seconds,args.resume,max_updates=args.max_updates)
         dist.destroy_process_group()
         # A clean allocation boundary is successful for Slurm dependency chains.
         if not complete:
