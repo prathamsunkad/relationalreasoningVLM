@@ -1,0 +1,117 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 01:50:32
+Job ID:    7322298
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_ae
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== ae on atl1-1-03-004-27-0.pace.gatech.edu Thu Nov 26 01:50:32 AM EST 2026
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+pretraining on panels of 60000 training questions; device=cuda:0
+resumed at step 260000, best val MSE 0.00446
+step 260500 loss 0.00466 lr 6.57e-05
+step 261000 loss 0.00108 lr 6.55e-05
+step 261500 loss 0.00394 lr 6.53e-05
+step 262000 loss 0.00429 lr 6.51e-05
+step 262500 loss 0.00464 lr 6.48e-05
+step 263000 loss 0.00400 lr 6.46e-05
+step 263500 loss 0.00551 lr 6.44e-05
+step 264000 loss 0.00428 lr 6.42e-05
+step 264500 loss 0.00677 lr 6.39e-05
+step 265000 loss 0.00649 lr 6.37e-05
+step 265000: val MSE 0.00475 (best 0.00446)
+step 265500 loss 0.00395 lr 6.35e-05
+step 266000 loss 0.00338 lr 6.33e-05
+step 266500 loss 0.00544 lr 6.31e-05
+step 267000 loss 0.00426 lr 6.29e-05
+step 267500 loss 0.00492 lr 6.26e-05
+step 268000 loss 0.00584 lr 6.24e-05
+step 268500 loss 0.00617 lr 6.22e-05
+step 269000 loss 0.00325 lr 6.20e-05
+step 269500 loss 0.00398 lr 6.18e-05
+step 270000 loss 0.00391 lr 6.16e-05
+step 270000: val MSE 0.00433 (best 0.00433)
+step 270500 loss 0.00545 lr 6.13e-05
+step 271000 loss 0.00357 lr 6.11e-05
+step 271500 loss 0.00502 lr 6.09e-05
+step 272000 loss 0.00572 lr 6.07e-05
+step 272500 loss 0.00549 lr 6.05e-05
+step 273000 loss 0.00551 lr 6.03e-05
+step 273500 loss 0.00486 lr 6.01e-05
+step 274000 loss 0.00341 lr 5.99e-05
+step 274500 loss 0.00383 lr 5.97e-05
+step 275000 loss 0.00462 lr 5.95e-05
+step 275000: val MSE 0.00463 (best 0.00433)
+step 275500 loss 0.00350 lr 5.93e-05
+step 276000 loss 0.00438 lr 5.90e-05
+step 276500 loss 0.00452 lr 5.88e-05
+step 277000 loss 0.00420 lr 5.86e-05
+step 277500 loss 0.00523 lr 5.84e-05
+step 278000 loss 0.00468 lr 5.82e-05
+step 278500 loss 0.00323 lr 5.80e-05
+step 279000 loss 0.00697 lr 5.78e-05
+step 279500 loss 0.00298 lr 5.76e-05
+step 280000 loss 0.00426 lr 5.74e-05
+step 280000: val MSE 0.00421 (best 0.00421)
+step 280500 loss 0.00365 lr 5.72e-05
+step 281000 loss 0.00433 lr 5.70e-05
+step 281500 loss 0.00569 lr 5.68e-05
+step 282000 loss 0.00435 lr 5.66e-05
+step 282500 loss 0.00403 lr 5.64e-05
+step 283000 loss 0.00379 lr 5.63e-05
+step 283500 loss 0.00371 lr 5.61e-05
+step 284000 loss 0.00245 lr 5.59e-05
+step 284500 loss 0.00438 lr 5.57e-05
+step 285000 loss 0.00417 lr 5.55e-05
+step 285000: val MSE 0.00434 (best 0.00421)
+step 285500 loss 0.00529 lr 5.53e-05
+step 286000 loss 0.00360 lr 5.51e-05
+step 286500 loss 0.00230 lr 5.49e-05
+step 287000 loss 0.00423 lr 5.47e-05
+step 287500 loss 0.00533 lr 5.45e-05
+step 288000 loss 0.00268 lr 5.43e-05
+step 288500 loss 0.00437 lr 5.41e-05
+step 289000 loss 0.00216 lr 5.40e-05
+step 289500 loss 0.00451 lr 5.38e-05
+step 290000 loss 0.00572 lr 5.36e-05
+step 290000: val MSE 0.00443 (best 0.00421)
+step 290500 loss 0.00278 lr 5.34e-05
+step 291000 loss 0.00412 lr 5.32e-05
+step 291500 loss 0.00393 lr 5.30e-05
+step 292000 loss 0.00355 lr 5.29e-05
+step 292500 loss 0.00382 lr 5.27e-05
+step 293000 loss 0.00335 lr 5.25e-05
+step 293500 loss 0.00325 lr 5.23e-05
+step 294000 loss 0.00550 lr 5.21e-05
+step 294500 loss 0.00443 lr 5.19e-05
+step 295000 loss 0.00289 lr 5.18e-05
+step 295000: val MSE 0.00417 (best 0.00417)
+step 295500 loss 0.00514 lr 5.16e-05
+step 296000 loss 0.00681 lr 5.14e-05
+step 296500 loss 0.00581 lr 5.12e-05
+step 297000 loss 0.00489 lr 5.11e-05
+step 297500 loss 0.00458 lr 5.09e-05
+step 298000 loss 0.00343 lr 5.07e-05
+step 298500 loss 0.00401 lr 5.05e-05
+step 299000 loss 0.00438 lr 5.03e-05
+step 299500 loss 0.00321 lr 5.02e-05
+step 300000 loss 0.00482 lr 5.00e-05
+step 300000: val MSE 0.00402 (best 0.00402)
+finished at step 300000; best checkpoint /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_ae_pgm5.pth.tar (val MSE 0.00402)
+== done rc=0 Thu Nov 26 03:35:54 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 03:35:54
+Job ID:        7322298
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_ae
+Resources:     cpu=16,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=1-04:05:52,vmem=0,walltime=01:45:22,mem=3627836K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

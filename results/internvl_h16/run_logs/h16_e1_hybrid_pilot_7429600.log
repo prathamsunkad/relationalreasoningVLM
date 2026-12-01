@@ -1,0 +1,60 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 11:24:21
+Job ID:    7429600
+User ID:   psunkad3
+Account:   cse
+Job name:  h16_e1_hybrid_pilot
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== h16_e1_hybrid pilot on atl1-1-03-004-27-0.pace.gatech.edu Mon Nov 30 11:24:22 AM EST 2026; source f3b428c+h16; 
+NVIDIA L40S
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 171/753 [00:00<00:00, 1417.56it/s]Loading weights:  42%|████▏     | 313/753 [00:00<00:00, 1289.40it/s]Loading weights:  59%|█████▊    | 442/753 [00:00<00:00, 903.71it/s] Loading weights:  74%|███████▎  | 555/753 [00:00<00:00, 951.21it/s]Loading weights:  87%|████████▋ | 657/753 [00:00<00:00, 919.43it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 886.25it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 957.14it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  41%|████      | 306/753 [00:00<00:00, 3049.66it/s]Loading weights:  90%|█████████ | 681/753 [00:00<00:00, 3460.29it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 3701.62it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+== done Mon Nov 30 11:28:23 AM EST 2026
+{
+  "complete": true,
+  "passed": true,
+  "mode": "pilot",
+  "plan_sha256": "cab83d55db28c62c342ca6ff18f9c20ef95f15f3b83acfaf3ac29b8a2d12c7a1",
+  "world_size": 2,
+  "update": 16,
+  "examples": 256,
+  "best_loss": 1.9652886239346117,
+  "best_checkpoint": {
+    "directory": "best-4c253bdf0e46459ea9fc9308c3e9bc23",
+    "manifest_sha256": "4f129fd0b28d1027a4f4b60c74e9d48c46bf1ad9187e93ff11874178e7c9b62a"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 296,
+  "allocation_seconds": 204.34799963375553,
+  "stop_reason": "one_epoch",
+  "cached_joint_questions_per_second": 5.181331558847468,
+  "uncached_joint_questions_per_second": 2.2016430293274234,
+  "new_cache_committed_questions": 288
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 11:28:23
+Job ID:        7429600
+User ID:       psunkad3
+Account:       cse
+Job name:      h16_e1_hybrid_pilot
+Resources:     cpu=8,gres/gpu:l40s=2,mem=64G,node=1
+Rsrc Used:     cput=00:32:16,vmem=0,walltime=00:04:02,mem=13276604K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

@@ -16,28 +16,48 @@ and how to reproduce it ([`REPRODUCE.md`](00_START_HERE/REPRODUCE.md)).
 
 **Baselines, 200,000 test problems, 240k training puzzles (20% of PGM neutral):**
 
-| Model | Zero-shot | LoRA, 4 epochs (last with cosine LR decay) | After a warm-restart cycle |
-|---|---|---|---|
-| Qwen3-VL-2B | 12.85% | 81.50% | **82.06%** (epoch 5) |
-| InternVL3.5-1B | 13.75% | 57.73% | **60.31%** (epoch 6) |
+| Model | Zero-shot (Yes/No per candidate, as LoRA) | Zero-shot (answer generated) | LoRA, 4 epochs (last with cosine LR decay) | After a warm-restart cycle |
+|---|---|---|---|---|
+| Qwen3-VL-2B | 14.59% | 12.85% | 81.50% | **82.06%** (epoch 5) |
+| InternVL3.5-1B | 13.66% | 13.75% | 57.73% | **60.31%** (epoch 6) |
 
 Slot Abstractor paper with the same 20% of the training data: 71.25%.
 
 Zero-shot CLEVR-ART (out-of-distribution test, 10,000 puzzles each, reply prefilled with "Answer:"): RMTS 48.6% (Qwen) /
 49.1% (InternVL), chance 50%; identity rules 21.6% / 25.0%, chance 25%. Both models are at chance.
 
-**Relational branch, Qwen3-VL-2B, 5,000 test problems:**
+**Relational branch at matched data (LoRA and branch trained on the same puzzles), LoRA-first, 5,000 test problems:**
+the trained LoRA gets one more short pass with the branch on (hybrid) and with the relation token always zero
+(equal-steps control). Exact McNemar tests on the paired puzzles.
+
+| Model, data, starting LoRA | Starting LoRA | Branch alone | Control | Hybrid | Hybrid − control |
+|---|---|---|---|---|---|
+| Qwen, 20% (240k), epoch 1 (H15) | 55.2% | 62.0% | 60.2% | **65.5%** (fusion 65.9%) | **+5.3**, p = 4e-16; beats the branch (+3.5) and a cross-fitted ensemble (64.1%, p = 6e-4) |
+| Qwen, 20%, epoch 4 (H15) | 81.2% | 62.0% | 80.5% | 81.4% | +0.9, n.s. |
+| Qwen, 5% (60k), epoch 1 / 2 (H16) | 31.1 / 40.3% | 28.1% | 36.0 / 43.6% | 36.0 / 44.1% | 0.0 / +0.5, n.s. |
+| Qwen, 5%, finished LoRA (H13) | 52.6% | 28.1% | 53.2% | 53.8% | +0.6, n.s. |
+| InternVL, 20% (240k), epoch 6 (H15) | 60.3% | 61.0% | 60.3% | **66.2%** | **+5.8**, p = 5e-24; ensemble slightly higher (67.0%) |
+| InternVL, 5% (60k), epoch 1 / 2 (H16) | 27.0 / 32.9% | 30.6% (val) | 29.3 / 35.9% | 31.6 / 37.0% | **+2.3**, p = 9e-5 / +1.1, p = 0.03 |
+
+The branch adds most when it is stronger than the LoRA it is attached to. InternVL reports:
+[`results/internvl_h15/report.md`](results/internvl_h15/report.md), [`results/internvl_h16/report.md`](results/internvl_h16/report.md);
+Qwen: [`results/relational/test5000/`](results/relational/test5000), [`00_START_HERE/EXPERIMENTS.md`](00_START_HERE/EXPERIMENTS.md).
+
+**Earlier Qwen results, including runs whose branch saw more labelled data than the LoRA (5,000 test problems unless marked):**
 
 | Setting | LoRA alone | Best hybrid | Equal-steps control | Notes |
 |---|---|---|---|---|
-| 5% data (60k puzzles) | 52.6% | **56.5%** (LoRA-first, interleave; fusion 56.4%) | 53.2% / 52.9% | +3.3 / +3.5, p < 1e-11; gain mostly on counting ("number" +14.5); ties averaging LoRA alone with the branch |
+| 5% data (60k puzzles), branch trained on 240k (H12) | 52.6% | 56.5% (LoRA-first, interleave; fusion 56.4%) | 53.2% / 52.9% | +3.3 / +3.5, p < 1e-11; gain mostly on counting ("number" +14.5); ties averaging LoRA alone with the branch |
 | Full data (240k) | 81.6% (val) | 81.3-81.4% (val) | 81.3% (non-relational, val) | No gain |
 | Task mixture (30% PGM) | not run | family score 87.2 | 87.6 (non-relational) | No gain; synthetic tasks saturate at 100% |
 | 5%, branch trained on the 60k only (early checkpoint) | 52.6% | 53.7% | 53.2% | No gain; the model ignores this weaker branch |
 
-**Do the hybrids use the relation tokens? (A3, 5,000 test problems)** Zeroing them costs the best hybrid 3.9 points and
-shuffling them across candidates 8.8 (56.4% → 52.5% / 47.6%, p < 1e-15); full-data hybrids are unaffected (±0.7, they
-ignore the branch); frozen-LLM models fall to 14.6%. [`report.md`](results/relational/ablation_test5000/report.md)
+**Do the hybrids use the relation tokens? (A3, 5,000 test problems)** A wrong token hurts far more than no token in every
+hybrid that gains: Qwen H15 epoch 1 65.7% → 57.7% zeroed, 18.8% shuffled across candidates, 30.7% across puzzles;
+InternVL H15 66.2% → 59.8%, 49.6%, 52.1%. The converged Qwen epoch-4 hybrid changes by at most 2 points (it ignores the
+token, matching its zero gain). Earlier: zeroing costs the H12 hybrid 3.9 points and shuffling 8.8 (56.4% → 52.5% /
+47.6%, p < 1e-15); frozen-LLM models fall to 14.6%. [`report.md`](results/relational/ablation_test5000/report.md),
+[`results/internvl_h15/report.md`](results/internvl_h15/report.md)
 
 **Answer-letter LoRA, LFM2.5 / SmolVLM2 / SpatialEvo** (one contact-sheet image per puzzle; details and records in
 [`results/vlm/README.md`](results/vlm/README.md)):
@@ -56,9 +76,10 @@ at chance; follow-up diagnostics (depth, readout, gradients) are in [`results/vl
 
 | What | Result | Where |
 |---|---|---|
-| Slot Abstractor trained from scratch on the same 240k puzzles | 62.8% PGM validation (epoch 64); test not run yet; paper 71.25% | [`slot_abstractor/`](slot_abstractor) |
+| Slot Abstractor trained from scratch on the same 240k puzzles | 61.0% on the 5,000 test puzzles (62.8% PGM validation, epoch 64); paper 71.25% | [`slot_abstractor/`](slot_abstractor), [`results/internvl_sa/`](results/internvl_sa) |
+| Slot Abstractor retrained on our 5% (60k) list, for InternVL H16 | 34.7% validation (best of 80 epochs; overfits: train 49.5% vs val 31.4% at the end); test queued | [`results/internvl_sa/sa5/`](results/internvl_sa/sa5) |
 | LFM2.5 PGM adapter evaluated zero-shot on I-RAVEN (14,000 puzzles) | 23.1% (chance 12.5%) | [`iraven_eval/`](iraven_eval) |
-| Base Qwen3-VL-2B / InternVL3.5-1B, no adapter, scored with the LoRA runs per-candidate Yes/No protocol (PGM neutral test; partial: 128,574 of 200,000) | 14.57% / 13.74% (chance 12.5%) | [`pgm_zeroshot_pc/`](pgm_zeroshot_pc) |
+| Base Qwen3-VL-2B / InternVL3.5-1B, no adapter, scored with the LoRA runs per-candidate Yes/No protocol (PGM neutral test, 200,000 problems) | 14.59% / 13.66% (chance 12.5%) | [`pgm_zeroshot_pc/`](pgm_zeroshot_pc) |
 | Letter-answer LoRA from one contact-sheet image, 240k, 3 epochs | Qwen3-VL-2B 75.33%, InternVL3.5-1B 52.31% (200k test) | [`probes/README.md`](probes/README.md) |
 | Perception pilot: find the answer panel among the 8 choices, no rule needed (Qwen, zero-shot, 50 puzzles) | 78% from separate panels vs 10% from the contact sheet | [`probes/`](probes) |
 | Exp1: gated relational branch at InternVL's projector, branch alone (stage 0, 7 slot sources) | 20.4–21.6% on 10,000 held-out puzzles; InternViT layer 18 best by loss | [`experiments/exp1_gated_hybrid/`](experiments/exp1_gated_hybrid) |
@@ -77,7 +98,7 @@ the approaches that failed).
 | `lora/` | `train_lora.py` (resumable LoRA training), `eval_vlm.py` (sharded test evaluation + merge) |
 | `zeroshot/` | zero-shot inference for PGM and CLEVR-ART + their job scripts |
 | `relational/` | relational branch: slots, Abstractor, interleave / fusion wrapper, Stage 0-2 training, evaluation, dataset builders, Slurm scripts, tests (self-contained; run from that folder) |
-| `experiments/` | the exact launchers, hand-off chains and scoring jobs used for H7-H13, A1, A2, A3 (`auto/`, `diag_*`); Exp1 gated hybrid at InternVL's projector (`exp1_gated_hybrid/`); Exp2 Slot Abstractor tokens interleaved into InternVL (`exp2_sa_interleave/`) |
+| `experiments/` | the exact launchers, hand-off chains and scoring jobs used for H7-H17, A1, A2, A3 (`auto/`, `diag_*`); InternVL H15 control and test scoring (`internvl_h15/`) and InternVL H16 training and scoring (`internvl_h16/`); the 5% Slot Abstractor (`internvl_sa/sa5/`); Exp1 gated hybrid at InternVL's projector (`exp1_gated_hybrid/`); Exp2 Slot Abstractor tokens interleaved into InternVL (`exp2_sa_interleave/`) |
 | `slot_abstractor/` | the standalone Slot Abstractor baseline on PGM (slot autoencoder pretraining, training, test, run logs, results) |
 | `probes/` | perception-vs-reasoning probes: attribute reading, rule identification, the same puzzle asked as matching and as reasoning |
 | `iraven_eval/` | I-RAVEN test set build and evaluation of the PGM-trained LFM2.5 adapter |
@@ -86,7 +107,7 @@ the approaches that failed).
 | `slurm/` | baseline training, evaluation (`run_test_eval.sh`: 28 shards, retries, merge), tests, plots |
 | `slurm_portable/` | path-free copies of every Slurm job and launcher (paths from `env.sh`); use these on any account |
 | `tests/` | CPU tests on tiny random models (`sbatch slurm/tests.sbatch`) |
-| `results/` | every run's settings and training log, per-problem test outputs, tables, figures (no weights, no data); `results/vlm/` holds the answer-letter and LFM probe records |
+| `results/` | every run's settings and training log, per-problem test outputs, tables, figures (no weights, no data); `results/vlm/` holds the answer-letter and LFM probe records; `results/internvl_h15/`, `results/internvl_h16/` the InternVL hybrid test scores and reports (`tools/report_internvl_hybrid.py`) |
 | `docs/` | experiment write-ups, protocol comparison with the Slot Abstractor paper, the answer-letter / LFM integration guide (`VLM_INTEGRATION.md`), checkpoint recovery |
 | `share/` | building the adapter bundle shared with collaborators |
 | `legacy/` | the original LoRA code that produced the LoRA results |

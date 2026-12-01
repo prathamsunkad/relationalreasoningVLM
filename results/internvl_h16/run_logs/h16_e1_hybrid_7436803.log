@@ -1,0 +1,56 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 18:58:10
+Job ID:    7436803
+User ID:   psunkad3
+Account:   cse
+Job name:  h16_e1_hybrid
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+== h16_e1_hybrid train on atl1-1-03-012-18-0.pace.gatech.edu Mon Nov 30 06:58:11 PM EST 2026; source f3b428c+h16; --resume
+NVIDIA H100 80GB HBM3
+NVIDIA H100 80GB HBM3
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:   4%|▎         | 28/753 [00:00<00:02, 277.00it/s]Loading weights:   7%|▋         | 56/753 [00:00<00:03, 205.45it/s]Loading weights:  11%|█▏        | 85/753 [00:00<00:02, 228.61it/s]Loading weights:  17%|█▋        | 125/753 [00:00<00:02, 282.95it/s]Loading weights:  21%|██        | 155/753 [00:00<00:02, 281.17it/s]Loading weights:  27%|██▋       | 205/753 [00:00<00:01, 331.27it/s]Loading weights:  33%|███▎      | 250/753 [00:00<00:01, 365.21it/s]Loading weights:  41%|████      | 310/753 [00:00<00:01, 432.88it/s]Loading weights:  48%|████▊     | 364/753 [00:01<00:00, 464.41it/s]Loading weights:  55%|█████▍    | 412/753 [00:01<00:00, 460.37it/s]Loading weights: 100%|██████████| 753/753 [00:01<00:00, 647.90it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 200/753 [00:00<00:00, 1993.03it/s]Loading weights:  76%|███████▌  | 570/753 [00:00<00:00, 2994.99it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 3637.43it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+== done Mon Nov 30 07:39:58 PM EST 2026
+{
+  "complete": true,
+  "passed": true,
+  "mode": "train",
+  "plan_sha256": "cab83d55db28c62c342ca6ff18f9c20ef95f15f3b83acfaf3ac29b8a2d12c7a1",
+  "world_size": 2,
+  "update": 3750,
+  "examples": 60000,
+  "best_loss": 1.7662122584031312,
+  "best_checkpoint": {
+    "directory": "best-2e3e6b9ef2f144b1a5d16eb74ac390e4",
+    "manifest_sha256": "1c554c41f8afd8e2fc50cf088c9741a81c68a847270cec20ef252fb7c0d405fc"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 5152,
+  "allocation_seconds": 2453.8173202010803,
+  "stop_reason": "one_epoch",
+  "new_cache_committed_questions": 61128
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 19:39:58
+Job ID:        7436803
+User ID:       psunkad3
+Account:       cse
+Job name:      h16_e1_hybrid
+Resources:     cpu=8,gres/gpu:h100=2,mem=64G,node=1
+Rsrc Used:     cput=05:34:24,vmem=0,walltime=00:41:48,mem=13111024K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------

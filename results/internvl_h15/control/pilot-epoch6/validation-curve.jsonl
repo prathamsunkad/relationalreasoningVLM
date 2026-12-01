@@ -1,0 +1,5 @@
+{"count": 32, "expected": 32, "complete": true, "loss": 1.1216132408374468, "accuracy": 0.59375, "seconds": 4.241032254882157, "update": 0}
+{"count": 32, "expected": 32, "complete": true, "loss": 1.1216132408374468, "accuracy": 0.59375, "seconds": 3.268149168230593, "update": 4}
+{"count": 32, "expected": 32, "complete": true, "loss": 1.1125334471061015, "accuracy": 0.59375, "seconds": 3.350142281036824, "update": 8}
+{"count": 32, "expected": 32, "complete": true, "loss": 1.1076518047851982, "accuracy": 0.59375, "seconds": 3.330688270740211, "update": 12}
+{"count": 32, "expected": 32, "complete": true, "loss": 1.1007410054750855, "accuracy": 0.59375, "seconds": 3.14628363866359, "update": 16}

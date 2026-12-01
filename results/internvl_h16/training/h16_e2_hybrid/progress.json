@@ -1,0 +1,12 @@
+{
+  "update": 3750,
+  "examples": 60000,
+  "best_loss": 1.6443518117536255,
+  "best_checkpoint": {
+    "directory": "best-ec11fbb1762841959824eb2b5b6cd85b",
+    "manifest_sha256": "b1f5a1bd929d14f856b4ea949a6957c94dd120630d584672f7bf2755025c69bb"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "stop_reason": "one_epoch"
+}

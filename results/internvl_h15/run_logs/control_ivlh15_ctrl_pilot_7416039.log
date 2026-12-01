@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 19:40:34
+Job ID:    7416039
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_ctrl_pilot
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== control pilot on atl1-1-01-005-17-0.pace.gatech.edu Sun Nov 29 07:40:34 PM EST 2026; source f3b428c; 
+/var/lib/slurm/slurmd/job7416039/slurm_script: line 23: nvidia-smi: command not found
+---------------------------------------
+Begin Slurm Epilog: Nov-29-2026 19:40:34
+Job ID:        7416039
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_ctrl_pilot
+Resources:     cpu=8,gres/gpu:mi210=2,mem=64G,node=1
+Rsrc Used:     cput=00:00:00,vmem=0,walltime=00:00:00,mem=9332K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-17-0
+---------------------------------------

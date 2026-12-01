@@ -1,0 +1,9 @@
+{"stop": false, "eligible": false, "reason": "warmup", "update": 0, "count": 1000, "bad_checks": 0}
+{"stop": false, "eligible": false, "reason": "warmup", "update": 500, "count": 1000, "bad_checks": 0}
+{"stop": false, "eligible": true, "reason": "first_joint_validation", "update": 1000, "count": 1000, "bad_checks": 0, "loss_anchor": 1.7907626580052893, "accuracy_anchor": 0.314}
+{"stop": false, "eligible": true, "reason": "improving", "update": 1500, "count": 1000, "bad_checks": 0, "loss_anchor": 1.7743565673474222, "accuracy_anchor": 0.314}
+{"stop": false, "eligible": true, "reason": "improving", "update": 2000, "count": 1000, "bad_checks": 0, "loss_anchor": 1.7743565673474222, "accuracy_anchor": 0.321}
+{"stop": false, "eligible": true, "reason": "improving", "update": 2500, "count": 1000, "bad_checks": 0, "loss_anchor": 1.7697249310312326, "accuracy_anchor": 0.321}
+{"stop": false, "eligible": true, "reason": "improving", "update": 3000, "count": 1000, "bad_checks": 0, "loss_anchor": 1.7665020956037334, "accuracy_anchor": 0.321}
+{"stop": false, "eligible": true, "reason": "waiting", "update": 3500, "count": 1000, "bad_checks": 1, "trend_loss_improvement": 0.007741389539558385, "trend_accuracy_improvement": 0.0030000000000000027, "trend_improving": true, "loss_anchor": 1.7665020956037334, "accuracy_anchor": 0.321}
+{"stop": false, "eligible": true, "reason": "waiting", "update": 3750, "count": 1000, "bad_checks": 2, "trend_loss_improvement": 0.007586719969636668, "trend_accuracy_improvement": 0.0040000000000000036, "trend_improving": true, "loss_anchor": 1.7665020956037334, "accuracy_anchor": 0.321}

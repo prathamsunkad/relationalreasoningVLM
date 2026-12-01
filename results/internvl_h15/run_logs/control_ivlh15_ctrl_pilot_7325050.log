@@ -1,0 +1,106 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 16:44:09
+Job ID:    7325050
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_ctrl_pilot
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+== control pilot on atl1-1-03-017-9-0.pace.gatech.edu Wed Nov 25 04:44:10 PM EST 2026; source f3b428c; 
+NVIDIA H200
+NVIDIA H200
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 223/753 [00:00<00:00, 2199.78it/s]Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 6204.41it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:  30%|███       | 228/753 [00:00<00:00, 2273.61it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 6153.88it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 348, in <module>
+[rank0]:     if __name__=='__main__':main()
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 336, in main
+[rank0]:     complete=run(plan,out,args.mode,args.seconds,args.resume)
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 265, in run
+[rank0]:     result=runner.step(u,verify_serial=mode=='pilot' and u==runner.frozen_steps)
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 75, in step
+[rank0]:     loss_sum, correct = self._accumulate(update, range(self.rank, 16, self.world))
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 66, in _accumulate
+[rank0]:     (loss/16).backward()
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/_tensor.py", line 626, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/autograd/__init__.py", line 347, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]: RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 348, in <module>
+[rank1]:     if __name__=='__main__':main()
+[rank1]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 336, in main
+[rank1]:     complete=run(plan,out,args.mode,args.seconds,args.resume)
+[rank1]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 265, in run
+[rank1]:     result=runner.step(u,verify_serial=mode=='pilot' and u==runner.frozen_steps)
+[rank1]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 75, in step
+[rank1]:     loss_sum, correct = self._accumulate(update, range(self.rank, 16, self.world))
+[rank1]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 66, in _accumulate
+[rank1]:     (loss/16).backward()
+[rank1]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/_tensor.py", line 626, in backward
+[rank1]:     torch.autograd.backward(
+[rank1]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/autograd/__init__.py", line 347, in backward
+[rank1]:     _engine_run_backward(
+[rank1]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/autograd/graph.py", line 823, in _engine_run_backward
+[rank1]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank1]: RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn
+[rank0]:[W1125 16:44:51.216438142 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1125 16:44:53.455000 2576183 torch/distributed/elastic/multiprocessing/api.py:897] Sending process 2576261 closing signal SIGTERM
+E1125 16:44:53.619000 2576183 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 2576260) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 922, in <module>
+    main()
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 918, in main
+    run(args)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 909, in run
+    elastic_launch(
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-25_16:44:53
+  host      : atl1-1-03-017-9-0.pace.gatech.edu
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2576260)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 16:44:53
+Job ID:        7325050
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_ctrl_pilot
+Resources:     cpu=8,gres/gpu:h200=2,mem=64G,node=1
+Rsrc Used:     cput=00:05:52,vmem=0,walltime=00:00:44,mem=8349864K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

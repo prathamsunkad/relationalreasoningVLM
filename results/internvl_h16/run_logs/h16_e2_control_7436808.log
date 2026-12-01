@@ -1,0 +1,56 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 20:21:39
+Job ID:    7436808
+User ID:   psunkad3
+Account:   cse
+Job name:  h16_e2_control
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== h16_e2_control train on atl1-1-03-004-23-0.pace.gatech.edu Mon Nov 30 08:21:39 PM EST 2026; source f3b428c+h16; --resume
+NVIDIA L40S
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:   4%|▎         | 27/753 [00:00<00:02, 265.40it/s]Loading weights:  40%|████      | 302/753 [00:00<00:00, 2965.37it/s]Loading weights:  26%|██▌       | 193/753 [00:00<00:00, 1008.32it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 4279.13it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights: 100%|██████████| 753/753 [00:00<00:00, 2651.12it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+== done Mon Nov 30 08:22:15 PM EST 2026
+{
+  "complete": true,
+  "passed": true,
+  "mode": "train",
+  "plan_sha256": "3e08de56948d9f5d23c6eb97a5ae808b14a6378ab33f01a90453625f76a310be",
+  "world_size": 2,
+  "update": 3750,
+  "examples": 60000,
+  "best_loss": 1.6754007102204977,
+  "best_checkpoint": {
+    "directory": "best-1f71476443a24c78b823c3121e31bac2",
+    "manifest_sha256": "265af1ab405d674d474b58f0920551ed5076e0e9a9907d36b3c6fdf02aa10c01"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 0,
+  "allocation_seconds": 14.727002009283751,
+  "stop_reason": "one_epoch",
+  "new_cache_committed_questions": 0
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 20:22:16
+Job ID:        7436808
+User ID:       psunkad3
+Account:       cse
+Job name:      h16_e2_control
+Resources:     cpu=8,gres/gpu:l40s=2,mem=64G,node=1
+Rsrc Used:     cput=00:04:56,vmem=0,walltime=00:00:37,mem=7849088K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

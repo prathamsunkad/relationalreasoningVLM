@@ -4,8 +4,8 @@ This folder is the map of the repo. Read this page first, then:
 
 | File | What it answers |
 |---|---|
-| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Every experiment we ran (zero-shot, LoRA baselines, Stage 0, branch alone, H1–H13, A1, A2): its runs, the code and launcher, where its results and figure are, and its headline number |
-| [`STATUS.md`](STATUS.md) | What is finished, what is still training, what launches by itself next, and the open decisions (as of Nov 19, 2026) |
+| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Every experiment we ran (zero-shot, LoRA baselines, Stage 0, branch alone, H1–H17, A1–A3, E1, and the InternVL runs I1–I3, H15-IVL, H16-IVL): its runs, the code and launcher, where its results and figure are, and its headline number |
+| [`STATUS.md`](STATUS.md) | What is finished, what is still training, what launches by itself next, and the open decisions (as of Dec 1, 2026) |
 | [`DATA.md`](DATA.md) | Every dataset (PGM and the mixture), the exact splits and subsets, the mixture weights, and how the code loads them |
 | [`CONDITIONS_AND_ASSUMPTIONS.md`](CONDITIONS_AND_ASSUMPTIONS.md) | Every recipe's hyperparameters, how results were measured, the assumptions and untested choices, and the caveats |
 | [`CHECKPOINTS.md`](CHECKPOINTS.md) | Where every saved model is on PACE (LoRA adapters, slots, branches, aligned checkpoints, hybrids), how teammates get access, and the code to load each |
@@ -22,7 +22,7 @@ and [`experiments.md`](../docs/experiments.md) (zero-shot and LoRA baselines).
 - **Task:** Procedurally Generated Matrices (PGM, neutral regime): pick the missing panel of a 3×3 matrix from 8 candidates (chance 12.5%). Models: Qwen3-VL-2B (main) and InternVL3.5-1B.
 - **Baselines:** zero-shot is at chance (12.9% / 13.8%). LoRA fine-tuning with per-candidate Yes/No scoring reaches 81.5% (Qwen) and 57.7% (InternVL) on the 200k test set with 240k training puzzles.
 - **Our method:** a relational branch (slot attention → Abstractor → connector) feeding the VLM, either as extra prompt tokens ("interleave") or blended into the image tokens ("fusion").
-- **Result so far:** at 5% data (60k puzzles), LoRA-first with the relational branch reaches **56.5%** vs 52.6% for LoRA alone (+3.3 to +3.5 over an equal-steps control, p < 1e-11), mostly on counting puzzles. At full data, and on the task mixture, the branch adds nothing. A branch trained only on the 60k (early checkpoint) gave no gain.
+- **Result (Dec 1):** at matched data (LoRA and branch trained on the same puzzles), the branch attached LoRA-first beats an equal-steps control by **+5.3** on Qwen's epoch-1 LoRA (65.5% vs 60.2%, p = 4e-16) and by **+5.8** on InternVL's fully trained epoch-6 LoRA (66.2% vs 60.3%, p = 5e-24), both at 20% data. It adds nothing once Qwen's LoRA converges (81%, above the 62% branch), nothing on Qwen at 5% (the 60k-only branch reaches 28%), and a small +2.3 on InternVL's epoch-1 5% LoRA. A wrong relation token hurts far more than none, so the model reads it. Table: [`../README.md`](../README.md).
 
 ## Folder map
 
@@ -37,6 +37,7 @@ and [`experiments.md`](../docs/experiments.md) (zero-shot and LoRA baselines).
 | `lora/` | LoRA training (`train_lora.py`, resumable) and sharded 200k test evaluation (`eval_vlm.py`) |
 | `relational/` | The relational branch: slot attention (`slots.py`), Abstractor (`abstractor.py`), the VLM wrapper with interleave / fusion (`relvlm.py`), training (`train_stage0.py`, `train_stage1.py`), evaluation (`eval.py`), dataset builders (`datasets/`), Slurm scripts (`slurm/`), CPU tests (`tests/`). Its own [`README.md`](../relational/README.md) explains the stages and flags |
 | `experiments/` | The exact launchers and chains that ran H7–H13 (`auto/`), and the scoring jobs and analyzers for A1, A2 and the branch-off check (`diag_*`). Kept verbatim, with the original PACE paths |
+| `experiments/internvl_h15/`, `experiments/internvl_h16/`, `experiments/internvl_sa/sa5/` | InternVL H15 control and test scoring; InternVL H16 training and scoring jobs; the 5% Slot Abstractor. Results in `results/internvl_h15/`, `results/internvl_h16/` (each with `report.md`, from `tools/report_internvl_hybrid.py`) and `results/internvl_sa/sa5/` |
 | `experiments/exp1_gated_hybrid/`, `experiments/exp2_sa_interleave/` | Pranav: Exp1, a gated relational hybrid at InternVL's projector; Exp2, the pretrained Slot Abstractor's tokens interleaved into InternVL. Each has its own README |
 | `slot_abstractor/` | Pranav: the standalone Slot Abstractor baseline on the same 240k PGM puzzles (62.8% val so far; paper 71.25% test) |
 | `probes/` | Pranav: perception-vs-reasoning probes (attribute reading, rule identification, matching vs reasoning on the same puzzle) |

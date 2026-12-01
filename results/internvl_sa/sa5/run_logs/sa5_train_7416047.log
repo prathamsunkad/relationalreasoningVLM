@@ -1,0 +1,157 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-29-2026 23:42:32
+Job ID:    7416047
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_train
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== train on atl1-1-01-005-13-0.pace.gatech.edu Sun Nov 29 11:42:33 PM EST 2026
+NVIDIA A100 80GB PCIe
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+[23:43:25] world_size=1 device=cuda:0 args={'mode': 'train', 'jsonl_root': '/storage/ice1/4/7/psunkad3/pgm_data', 'layout': 'none', 'train_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/train_5pct_60k.txt', 'val_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/val1000.txt', 'test_file': 'test.jsonl', 'n_train': 0, 'n_val': 0, 'n_test': 0, 'test_offset': 0, 'skip_val': False, 'slot_checkpoint': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_ae_pgm5.pth.tar', 'model_checkpoint': None, 'save_path': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/', 'tag': 'pgm5', 'resume': True, 'max_hours': 5.8, 'margin_min': 5, 'snapshot_every': 5, 'img_size': 80, 'batch_size': 96, 'depth': 24, 'heads': 8, 'mlp_dim': 512, 'num_slots': 16, 'num_iterations': 3, 'hid_dim': 32, 'learning_rate': 8e-05, 'num_epochs': 80, 'apply_context_norm': True, 'log_interval': 100, 'num_workers': 14, 'seed': 0, 'image_key': 'images', 'answer_key': 'answer', 'tf32': False}
+[23:43:27] train 60000 questions (625 batches/GPU, global batch 96), validation 1000
+[23:43:39] epoch 0 batch 0/625 loss 2.0825 [0.2 min in this job]
+[23:47:04] epoch 0 batch 100/625 loss 2.0757 [3.6 min in this job]
+[23:50:28] epoch 0 batch 200/625 loss 2.0845 [7.0 min in this job]
+[23:53:52] epoch 0 batch 300/625 loss 2.0659 [10.4 min in this job]
+[23:57:16] epoch 0 batch 400/625 loss 2.0491 [13.8 min in this job]
+[00:00:41] epoch 0 batch 500/625 loss 2.0548 [17.2 min in this job]
+[00:04:06] epoch 0 batch 600/625 loss 2.0317 [20.6 min in this job]
+[00:05:15] epoch 0: train acc 15.98  val acc 18.30  best 18.30  (saved best)  [1308s]
+[00:05:19] epoch 1 batch 0/625 loss 2.0597 [21.9 min in this job]
+[00:08:44] epoch 1 batch 100/625 loss 2.0311 [25.3 min in this job]
+[00:12:09] epoch 1 batch 200/625 loss 2.0628 [28.7 min in this job]
+[00:15:34] epoch 1 batch 300/625 loss 2.0087 [32.1 min in this job]
+[00:18:59] epoch 1 batch 400/625 loss 2.0468 [35.5 min in this job]
+[00:22:24] epoch 1 batch 500/625 loss 2.0820 [39.0 min in this job]
+[00:25:49] epoch 1 batch 600/625 loss 2.0367 [42.4 min in this job]
+[00:26:58] epoch 1: train acc 18.87  val acc 18.40  best 18.40  (saved best)  [1303s]
+[00:27:03] epoch 2 batch 0/625 loss 2.0412 [43.6 min in this job]
+[00:30:28] epoch 2 batch 100/625 loss 2.0216 [47.0 min in this job]
+[00:33:53] epoch 2 batch 200/625 loss 2.0365 [50.4 min in this job]
+[00:37:18] epoch 2 batch 300/625 loss 1.9760 [53.8 min in this job]
+[00:40:43] epoch 2 batch 400/625 loss 2.0407 [57.3 min in this job]
+[00:44:08] epoch 2 batch 500/625 loss 2.0888 [60.7 min in this job]
+[00:47:33] epoch 2 batch 600/625 loss 1.9879 [64.1 min in this job]
+[00:48:42] epoch 2: train acc 19.47  val acc 18.60  best 18.60  (saved best)  [1305s]
+[00:48:47] epoch 3 batch 0/625 loss 2.0476 [65.3 min in this job]
+[00:52:12] epoch 3 batch 100/625 loss 1.9601 [68.7 min in this job]
+[00:55:37] epoch 3 batch 200/625 loss 2.0136 [72.2 min in this job]
+[00:59:02] epoch 3 batch 300/625 loss 2.0853 [75.6 min in this job]
+[01:02:27] epoch 3 batch 400/625 loss 2.1062 [79.0 min in this job]
+[01:05:52] epoch 3 batch 500/625 loss 1.9927 [82.4 min in this job]
+[01:09:16] epoch 3 batch 600/625 loss 2.0381 [85.8 min in this job]
+[01:10:25] epoch 3: train acc 20.04  val acc 19.60  best 19.60  (saved best)  [1303s]
+[01:10:29] epoch 4 batch 0/625 loss 2.0763 [87.0 min in this job]
+[01:13:54] epoch 4 batch 100/625 loss 2.0072 [90.5 min in this job]
+[01:17:19] epoch 4 batch 200/625 loss 2.0561 [93.9 min in this job]
+[01:20:44] epoch 4 batch 300/625 loss 2.0221 [97.3 min in this job]
+[01:24:09] epoch 4 batch 400/625 loss 2.0664 [100.7 min in this job]
+[01:27:33] epoch 4 batch 500/625 loss 2.0626 [104.1 min in this job]
+[01:30:58] epoch 4 batch 600/625 loss 1.9892 [107.5 min in this job]
+[01:32:08] snapshot after 5 epochs -> /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_abstractor_pgm_pgm5_d24_lr8e-05_run0_ep5.pth.tar
+[01:32:08] epoch 4: train acc 20.35  val acc 19.30  best 19.60  [1303s]
+[01:32:12] epoch 5 batch 0/625 loss 1.9854 [108.8 min in this job]
+[01:35:37] epoch 5 batch 100/625 loss 2.0410 [112.2 min in this job]
+[01:39:02] epoch 5 batch 200/625 loss 1.9966 [115.6 min in this job]
+[01:42:27] epoch 5 batch 300/625 loss 2.0381 [119.0 min in this job]
+[01:45:51] epoch 5 batch 400/625 loss 2.0404 [122.4 min in this job]
+[01:49:16] epoch 5 batch 500/625 loss 2.0527 [125.8 min in this job]
+[01:52:41] epoch 5 batch 600/625 loss 1.9612 [129.2 min in this job]
+[01:53:51] epoch 5: train acc 20.82  val acc 21.30  best 21.30  (saved best)  [1303s]
+[01:53:55] epoch 6 batch 0/625 loss 2.0328 [130.5 min in this job]
+[01:57:20] epoch 6 batch 100/625 loss 2.0356 [133.9 min in this job]
+[02:00:45] epoch 6 batch 200/625 loss 2.0817 [137.3 min in this job]
+[02:04:10] epoch 6 batch 300/625 loss 2.1262 [140.7 min in this job]
+[02:07:34] epoch 6 batch 400/625 loss 1.9819 [144.1 min in this job]
+[02:10:59] epoch 6 batch 500/625 loss 1.9611 [147.5 min in this job]
+[02:14:24] epoch 6 batch 600/625 loss 2.0057 [151.0 min in this job]
+[02:15:33] epoch 6: train acc 21.45  val acc 21.30  best 21.30  [1303s]
+[02:15:38] epoch 7 batch 0/625 loss 1.9644 [152.2 min in this job]
+[02:19:03] epoch 7 batch 100/625 loss 1.9446 [155.6 min in this job]
+[02:22:28] epoch 7 batch 200/625 loss 1.9898 [159.0 min in this job]
+[02:25:53] epoch 7 batch 300/625 loss 1.9867 [162.4 min in this job]
+[02:29:18] epoch 7 batch 400/625 loss 2.0554 [165.9 min in this job]
+[02:32:43] epoch 7 batch 500/625 loss 2.0150 [169.3 min in this job]
+[02:36:08] epoch 7 batch 600/625 loss 2.0050 [172.7 min in this job]
+[02:37:16] epoch 7: train acc 22.22  val acc 21.30  best 21.30  [1303s]
+[02:37:21] epoch 8 batch 0/625 loss 1.9988 [173.9 min in this job]
+[02:40:47] epoch 8 batch 100/625 loss 2.0423 [177.3 min in this job]
+[02:44:12] epoch 8 batch 200/625 loss 2.0581 [180.7 min in this job]
+[02:47:37] epoch 8 batch 300/625 loss 1.9961 [184.2 min in this job]
+[02:51:02] epoch 8 batch 400/625 loss 2.0819 [187.6 min in this job]
+[02:54:28] epoch 8 batch 500/625 loss 1.9770 [191.0 min in this job]
+[02:57:53] epoch 8 batch 600/625 loss 2.0005 [194.4 min in this job]
+[02:59:01] epoch 8: train acc 22.82  val acc 23.80  best 23.80  (saved best)  [1305s]
+[02:59:05] epoch 9 batch 0/625 loss 1.9448 [195.6 min in this job]
+[03:02:31] epoch 9 batch 100/625 loss 2.0339 [199.1 min in this job]
+[03:05:56] epoch 9 batch 200/625 loss 1.9167 [202.5 min in this job]
+[03:09:21] epoch 9 batch 300/625 loss 1.9828 [205.9 min in this job]
+[03:12:46] epoch 9 batch 400/625 loss 2.0416 [209.3 min in this job]
+[03:16:12] epoch 9 batch 500/625 loss 1.9783 [212.7 min in this job]
+[03:19:37] epoch 9 batch 600/625 loss 1.9354 [216.2 min in this job]
+[03:20:46] snapshot after 10 epochs -> /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_abstractor_pgm_pgm5_d24_lr8e-05_run0_ep10.pth.tar
+[03:20:46] epoch 9: train acc 23.03  val acc 23.00  best 23.80  [1305s]
+[03:20:50] epoch 10 batch 0/625 loss 1.9995 [217.4 min in this job]
+[03:24:16] epoch 10 batch 100/625 loss 1.9176 [220.8 min in this job]
+[03:27:41] epoch 10 batch 200/625 loss 1.9261 [224.2 min in this job]
+[03:31:07] epoch 10 batch 300/625 loss 1.9566 [227.7 min in this job]
+[03:34:32] epoch 10 batch 400/625 loss 1.9425 [231.1 min in this job]
+[03:37:57] epoch 10 batch 500/625 loss 1.9624 [234.5 min in this job]
+[03:41:22] epoch 10 batch 600/625 loss 2.0079 [237.9 min in this job]
+[03:42:31] epoch 10: train acc 23.83  val acc 23.70  best 23.80  [1305s]
+[03:42:36] epoch 11 batch 0/625 loss 1.9932 [239.2 min in this job]
+[03:46:01] epoch 11 batch 100/625 loss 1.9881 [242.6 min in this job]
+[03:49:27] epoch 11 batch 200/625 loss 2.0221 [246.0 min in this job]
+[03:52:52] epoch 11 batch 300/625 loss 2.0222 [249.4 min in this job]
+[03:56:17] epoch 11 batch 400/625 loss 1.9214 [252.8 min in this job]
+[03:59:43] epoch 11 batch 500/625 loss 2.0005 [256.3 min in this job]
+[04:03:08] epoch 11 batch 600/625 loss 1.9878 [259.7 min in this job]
+[04:04:18] epoch 11: train acc 24.25  val acc 25.60  best 25.60  (saved best)  [1307s]
+[04:04:22] epoch 12 batch 0/625 loss 1.9811 [260.9 min in this job]
+[04:07:47] epoch 12 batch 100/625 loss 1.9743 [264.3 min in this job]
+[04:11:12] epoch 12 batch 200/625 loss 1.9506 [267.8 min in this job]
+[04:14:38] epoch 12 batch 300/625 loss 1.8985 [271.2 min in this job]
+[04:18:03] epoch 12 batch 400/625 loss 1.9351 [274.6 min in this job]
+[04:21:28] epoch 12 batch 500/625 loss 1.8407 [278.0 min in this job]
+[04:24:53] epoch 12 batch 600/625 loss 1.9178 [281.4 min in this job]
+[04:26:02] epoch 12: train acc 25.06  val acc 25.20  best 25.60  [1304s]
+[04:26:06] epoch 13 batch 0/625 loss 1.9235 [282.7 min in this job]
+[04:29:32] epoch 13 batch 100/625 loss 2.0123 [286.1 min in this job]
+[04:32:57] epoch 13 batch 200/625 loss 1.9241 [289.5 min in this job]
+[04:36:22] epoch 13 batch 300/625 loss 1.8584 [292.9 min in this job]
+[04:39:47] epoch 13 batch 400/625 loss 1.9111 [296.3 min in this job]
+[04:43:13] epoch 13 batch 500/625 loss 1.9834 [299.8 min in this job]
+[04:46:38] epoch 13 batch 600/625 loss 1.9642 [303.2 min in this job]
+[04:47:47] epoch 13: train acc 25.38  val acc 25.60  best 25.60  [1305s]
+[04:47:51] epoch 14 batch 0/625 loss 1.9214 [304.4 min in this job]
+[04:51:16] epoch 14 batch 100/625 loss 1.9317 [307.8 min in this job]
+[04:54:41] epoch 14 batch 200/625 loss 1.9196 [311.2 min in this job]
+[04:58:06] epoch 14 batch 300/625 loss 1.8719 [314.7 min in this job]
+[05:01:30] epoch 14 batch 400/625 loss 1.9974 [318.1 min in this job]
+[05:04:55] epoch 14 batch 500/625 loss 1.9061 [321.5 min in this job]
+[05:08:20] epoch 14 batch 600/625 loss 1.8262 [324.9 min in this job]
+[05:09:29] snapshot after 15 epochs -> /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_abstractor_pgm_pgm5_d24_lr8e-05_run0_ep15.pth.tar
+[05:09:29] epoch 14: train acc 25.69  val acc 25.10  best 25.60  [1302s]
+[05:09:33] epoch 15 batch 0/625 loss 1.9607 [326.1 min in this job]
+[05:12:58] epoch 15 batch 100/625 loss 1.9127 [329.5 min in this job]
+[05:16:23] epoch 15 batch 200/625 loss 1.8033 [332.9 min in this job]
+[05:19:49] epoch 15 batch 300/625 loss 1.9698 [336.4 min in this job]
+[05:23:14] epoch 15 batch 400/625 loss 1.9183 [339.8 min in this job]
+[05:26:37] time budget reached in epoch 15 at batch 500/625: saved; rerun with --resume to continue from there
+== done rc=0 Mon Nov 30 05:26:40 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 05:26:40
+Job ID:        7416047
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_train
+Resources:     cpu=16,gres/gpu:a100=1,mem=96G,node=1
+Rsrc Used:     cput=3-19:46:08,vmem=0,walltime=05:44:08,mem=7551588K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-13-0
+---------------------------------------

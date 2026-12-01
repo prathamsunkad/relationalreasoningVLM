@@ -1,4 +1,12 @@
-# Status (Nov 25, 2026, 6 pm EST)
+# Status (Dec 1, 2026)
+
+**Finished since Nov 25:** InternVL H15 is final on the test set (hybrid 66.2% vs equal-steps control 60.3%, +5.8,
+p = 5e-24; `results/internvl_h15/`). H16 on InternVL ran on the 5% LoRA after epochs 1 and 2 with the 5% Slot
+Abstractor (+2.3, p = 9e-5 at epoch 1; +1.1, p = 0.03 at epoch 2; `results/internvl_h16/`). The 5% Slot Abstractor (I2)
+finished at 34.7% val. Zero-shot with the per-candidate protocol is final on all 200k (14.59% Qwen, 13.66% InternVL;
+Kun-Lin, `pgm_zeroshot_pc/`). The sections below are as of Nov 25 except where marked Dec 1.
+
+## Status as of Nov 25, 2026, 6 pm EST
 
 **Finished since Nov 24:** H16 (the 5%-only branch on the 5% LoRA after epochs 1, 2, 4), H17 (H15 with the Abstractor
 unfrozen), the Stage 2 arm of H14, the 5% branch smoke runs (B8), the 6-layer 50-epoch branch (B6), the hybrid-vs-ensemble
@@ -11,7 +19,7 @@ kept per epoch (I3), both for H16 on InternVL. Every experiment, run and test sc
 
 | # | Result | Test (5,000) or val |
 |---|---|---|
-| Zero-shot | Near chance on PGM | Letter answers: 12.48% Qwen (187,315 puzzles), 13.75% InternVL (200k). Candidate scoring (the LoRA protocol, Kun-Lin, `pgm_zeroshot_pc/`, partial 128,574 / 200k): 14.57% Qwen, 13.74% InternVL |
+| Zero-shot | Near chance on PGM | Letter answers: 12.48% Qwen (187,315 puzzles), 13.75% InternVL (200k). Candidate scoring (the LoRA protocol, Kun-Lin, `pgm_zeroshot_pc/`): **Dec 1, all 200k: 14.59% Qwen, 13.66% InternVL** (partial 128,574 / 200k: 14.57% / 13.74%) |
 | LoRA alone, 20% | Main baseline | 81.50% Qwen (200k test); on `test5000`: epoch 1 / 2 / 4 = 55.2 / 68.1 / 81.2% |
 | LoRA alone, 5% | Low-data baseline | 52.6% test; rerun per epoch: 31.1 / 40.3 / 45.7 / 51.3% after epochs 1-4 |
 | H1-H3, H6 | Branch trained through a frozen LLM: memorises only with 6 layers, generalises slowly | 16-27% val |
@@ -29,13 +37,21 @@ kept per epoch (I3), both for H16 on InternVL. Every experiment, run and test sc
 | B8 | 5% branch smoke runs (fewer layers, dropout, row swap, frozen slots) | Best 31.6% val vs the old 30.8%: no clear gain; limited by data |
 | E1 | Hybrid vs calibrated ensemble of the same two checkpoints | Ties for H12 and H14; H15 epoch 1 beats it by +1.4/+1.8 (p <= 6e-4) |
 | A3 | Relation-token ablation (19 runs) | H14 / H15 ep 1: shuffled across candidates 32.2 / 18.8%; H15 ep 4 and H17 as expected |
-| H15 (InternVL, Yiran) | LoRA-first interleaving on the InternVL 20% epoch-6 LoRA with the shared Slot Abstractor (1 pooled token; 15,000 updates planned) | **In progress, validation:** 5,832 training updates; latest validation 66.7% / CE 1.0575 at 5,500; selected min-CE checkpoint 66.8% / CE 1.0007 at 3,500 (highest accuracy 67.2% at 1,500). [Logs and marked curves](../results/internvl_interleave/2026-11-24-two-gpu/README.md). Earlier Exp2 comparison at 3,500: 66.8% vs LoRA alone 60.5% (+6.3, p = 2e-6) and Slot Abstractor alone 60.2% (+6.6, p = 2e-6); ties the ensemble (66.3%, p = 0.68). `results/internvl_interleave/comparisons/`. Running: equal-steps control (`tools/train_distributed_interleave.py`, control=branch_off), test5000 + ablations (`tools/eval_interleave_checkpoint.py`) |
+| **H15 (InternVL), Dec 1** | Final test (5,000), matched 240k data | **Hybrid 66.2% vs equal-steps control 60.3% (+5.8, p = 5e-24)**; token zeroed 59.8% (= control, p = 0.26); Slot Abstractor alone 61.0%; ensemble 67.0%; shuffled across candidates / puzzles 49.6 / 52.1%. [`report.md`](../results/internvl_h15/report.md) |
+| **H16 (InternVL), Dec 1** | 5% LoRA after epochs 1 / 2 + the 5% Slot Abstractor (30.6% val), matched 60k data | Test: **epoch 1 31.6% vs control 29.3% (+2.3, p = 9e-5)**; epoch 2 37.0% vs 35.9% (+1.1, p = 0.03); token zeroed = control. [`report.md`](../results/internvl_h16/report.md) |
+| H15 (InternVL, Yiran), Nov 25 | LoRA-first interleaving on the InternVL 20% epoch-6 LoRA with the shared Slot Abstractor (1 pooled token; 15,000 updates planned) | **In progress, validation:** 5,832 training updates; latest validation 66.7% / CE 1.0575 at 5,500; selected min-CE checkpoint 66.8% / CE 1.0007 at 3,500 (highest accuracy 67.2% at 1,500). [Logs and marked curves](../results/internvl_interleave/2026-11-24-two-gpu/README.md). Earlier Exp2 comparison at 3,500: 66.8% vs LoRA alone 60.5% (+6.3, p = 2e-6) and Slot Abstractor alone 60.2% (+6.6, p = 2e-6); ties the ensemble (66.3%, p = 0.68). `results/internvl_interleave/comparisons/`. Running: equal-steps control (`tools/train_distributed_interleave.py`, control=branch_off), test5000 + ablations (`tools/eval_interleave_checkpoint.py`) |
 | I1b (InternVL, Yiran) | Frozen epoch-6 LoRA + shared Abstractor; untuned averaging, same 1,000 validation IDs | **Validation:** LoRA 61.6%, Abstractor 61.7%, equal log-probability average 66.7% (probability average 66.9%), hybrid update 3,500 66.8%; hybrid vs primary average p=1.0. Separate native-input H200 scoring from the Exp2 comparison above; no equal-update control or test claim. [Verified scores and logs](../results/internvl_interleave/2026-11-25-average-control/README.md). |
 | **I1** | InternVL: shared 20% Slot Abstractor vs InternVL LoRA alone | SA 61.0%; InternVL LoRA 38.3% (5%), 40.1 / 48.4 / 57.9 / 60.3% (20% ep 1/2/4/6); ensembles 61.2-67.0%: complementary even at epoch 6 |
 
 Pairs are interleave / fusion.
 
-## Running (Nov 25, 3 pm)
+## Running (Dec 1)
+
+| Run(s) | What it is | Progress |
+|---|---|---|
+| `sa5_test` (I2) | Test scoring of the 5% Slot Abstractor's best checkpoint (34.7% val) | Queued |
+
+## Running (Nov 25, 3 pm; superseded)
 
 | Run(s) | What it is | Progress |
 |---|---|---|
@@ -47,8 +63,8 @@ Pairs are interleave / fusion.
 
 | Decision | What it would answer |
 |---|---|
-| H16 on InternVL (connectors + LoRA-first on the 5% epochs, with controls) | A low-data claim on InternVL. Runs only if the 5% Slot Abstractor beats the InternVL 5% LoRA (38.3%) |
-| Add the teammate's InternVL H15 results | Scored on test5000 with the same paired checks |
+| ~~H16 on InternVL~~ | Done Dec 1 for epochs 1 and 2. The finished-LoRA (epoch 4) pair was cancelled; the 5% Slot Abstractor also stayed below the 37.7% gate (best 34.7%) |
+| ~~Add the teammate's InternVL H15 results~~ | Done Dec 1: `results/internvl_h15/` |
 | Stage 2 at 20% (LoRA from scratch + branch + dropout, Qwen and InternVL) | Whether the branch speeds up LoRA learning epoch by epoch |
 | Longer LoRA-first on H15 epoch 1; seeds; single-job re-score | Robustness of the headline result |
 

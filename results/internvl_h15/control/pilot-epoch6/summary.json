@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "passed": true,
+  "mode": "pilot",
+  "plan_sha256": "54228c119563655a4d544e423e5280249b6bcbec64c620ca358fdf4823eb231b",
+  "world_size": 2,
+  "update": 16,
+  "examples": 256,
+  "best_loss": 1.1007410054750855,
+  "best_checkpoint": {
+    "directory": "best-3bbd38a8e80349189fa5b406ef52cc12",
+    "manifest_sha256": "869849dac8e34afd7e37d88498124ce05a0cfd621a7ab699518ba4d91e0e19c8"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 0,
+  "allocation_seconds": 126.80513900890946,
+  "stop_reason": "one_epoch",
+  "cached_joint_questions_per_second": 4.592361096034963,
+  "uncached_joint_questions_per_second": null,
+  "new_cache_committed_questions": 0
+}

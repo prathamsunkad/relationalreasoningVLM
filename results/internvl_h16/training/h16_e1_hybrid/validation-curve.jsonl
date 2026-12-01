@@ -1,0 +1,9 @@
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.8801774429827929, "accuracy": 0.273, "seconds": 353.72983283828944, "update": 0}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.8162004570644348, "accuracy": 0.295, "seconds": 110.36875931499526, "update": 500}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7907626580052893, "accuracy": 0.314, "seconds": 111.40222063986585, "update": 1000}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7743565673474222, "accuracy": 0.308, "seconds": 111.65507654519752, "update": 1500}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.77408881557337, "accuracy": 0.321, "seconds": 113.35221078805625, "update": 2000}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7697249310312326, "accuracy": 0.313, "seconds": 104.43415907071903, "update": 2500}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7665020956037334, "accuracy": 0.317, "seconds": 112.80280728265643, "update": 3000}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7666151778078638, "accuracy": 0.318, "seconds": 95.26554068783298, "update": 3500}
+{"count": 1000, "expected": 1000, "complete": true, "loss": 1.7662122584031312, "accuracy": 0.312, "seconds": 86.64412430068478, "update": 3750}

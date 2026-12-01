@@ -1,0 +1,67 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 03:36:45
+Job ID:    7322303
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_train
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== train on atl1-1-03-004-27-0.pace.gatech.edu Thu Nov 26 03:36:45 AM EST 2026
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+[03:36:49] world_size=1 device=cuda:0 args={'mode': 'train', 'jsonl_root': '/storage/ice1/4/7/psunkad3/pgm_data', 'layout': 'none', 'train_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/train_5pct_60k.txt', 'val_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/val1000.txt', 'test_file': 'test.jsonl', 'n_train': 0, 'n_val': 0, 'n_test': 0, 'test_offset': 0, 'skip_val': False, 'slot_checkpoint': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_ae_pgm5.pth.tar', 'model_checkpoint': None, 'save_path': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/', 'tag': 'pgm5', 'resume': True, 'max_hours': 5.8, 'margin_min': 5, 'snapshot_every': 5, 'img_size': 80, 'batch_size': 96, 'depth': 24, 'heads': 8, 'mlp_dim': 512, 'num_slots': 16, 'num_iterations': 3, 'hid_dim': 32, 'learning_rate': 8e-05, 'num_epochs': 80, 'apply_context_norm': True, 'log_interval': 100, 'num_workers': 14, 'seed': 0, 'image_key': 'images', 'answer_key': 'answer', 'tf32': False}
+[03:36:50] train 60000 questions (625 batches/GPU, global batch 96), validation 1000
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/run_pgm_jsonl.py", line 274, in <module>
+[rank0]:     scores = score(img)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/run_pgm_jsonl.py", line 146, in score
+[rank0]:     return ddp(f[:, :8], ps[:, :8], f[:, 8:], ps[:, 8:], dev_arg)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/slot_abstractor_pgm.py", line 510, in forward
+[rank0]:     score = self.abstractors(x_seq,pos_seq+all_posemb_concat_flatten, device)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/slot_abstractor_pgm.py", line 394, in forward
+[rank0]:     s = self.abstractor(x,symbols)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/slot_abstractor_pgm.py", line 355, in forward
+[rank0]:     s = relational_attn(x,s) + s
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/sa5/code/slot_abstractor_pgm.py", line 333, in forward
+[rank0]:     dots = torch.matmul(q, k.transpose(-1, -2)) * self.scale
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 62.00 MiB. GPU 0 has a total capacity of 44.47 GiB of which 41.56 MiB is free. Including non-PyTorch memory, this process has 44.42 GiB memory in use. Of the allocated memory 42.91 GiB is allocated by PyTorch, and 705.70 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1126 03:36:54.425980501 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+== done rc=1 Thu Nov 26 03:36:55 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 03:36:55
+Job ID:        7322303
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_train
+Resources:     cpu=16,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=00:02:40,vmem=0,walltime=00:00:10,mem=3955684K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

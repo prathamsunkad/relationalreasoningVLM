@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "passed": true,
+  "mode": "train",
+  "plan_sha256": "3e08de56948d9f5d23c6eb97a5ae808b14a6378ab33f01a90453625f76a310be",
+  "world_size": 2,
+  "update": 3750,
+  "examples": 60000,
+  "best_loss": 1.6754007102204977,
+  "best_checkpoint": {
+    "directory": "best-1f71476443a24c78b823c3121e31bac2",
+    "manifest_sha256": "265af1ab405d674d474b58f0920551ed5076e0e9a9907d36b3c6fdf02aa10c01"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 0,
+  "allocation_seconds": 14.727002009283751,
+  "stop_reason": "one_epoch",
+  "new_cache_committed_questions": 0
+}

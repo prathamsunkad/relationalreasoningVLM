@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-01-2026 12:42:36
+Job ID:    7436980
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_train
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== train on atl1-1-01-005-15-0.pace.gatech.edu Tue Dec  1 12:42:36 PM EST 2026
+NVIDIA A100 80GB PCIe
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+[12:42:42] world_size=1 device=cuda:0 args={'mode': 'train', 'jsonl_root': '/storage/ice1/4/7/psunkad3/pgm_data', 'layout': 'none', 'train_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/train_5pct_60k.txt', 'val_file': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/lists/val1000.txt', 'test_file': 'test.jsonl', 'n_train': 0, 'n_val': 0, 'n_test': 0, 'test_offset': 0, 'skip_val': False, 'slot_checkpoint': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_ae_pgm5.pth.tar', 'model_checkpoint': None, 'save_path': '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/', 'tag': 'pgm5', 'resume': True, 'max_hours': 5.8, 'margin_min': 5, 'snapshot_every': 5, 'img_size': 80, 'batch_size': 96, 'depth': 24, 'heads': 8, 'mlp_dim': 512, 'num_slots': 16, 'num_iterations': 3, 'hid_dim': 32, 'learning_rate': 8e-05, 'num_epochs': 80, 'apply_context_norm': True, 'log_interval': 100, 'num_workers': 14, 'seed': 0, 'image_key': 'images', 'answer_key': 'answer', 'tf32': False}
+[12:42:42] train 60000 questions (625 batches/GPU, global batch 96), validation 1000
+[12:42:43] resumed from /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_abstractor_pgm_pgm5_d24_lr8e-05_run0_last.pth.tar: epoch 80, batch 0, best val 34.70
+[12:42:43] finished: 80 epochs, best validation accuracy 34.70
+== done rc=0 Tue Dec  1 12:42:44 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 12:42:44
+Job ID:        7436980
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_train
+Resources:     cpu=16,gres/gpu:a100=1,mem=96G,node=1
+Rsrc Used:     cput=00:02:24,vmem=0,walltime=00:00:09,mem=795124K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-15-0
+---------------------------------------

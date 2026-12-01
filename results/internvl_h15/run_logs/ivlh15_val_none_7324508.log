@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 15:47:41
+Job ID:    7324508
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_val_none
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== --plan /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/ep6-plan.json --checkpoint /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/checkpoints/ep6_update3500 --teacher_package /home/hice1/psunkad3/scratch/external_models/slotabstractor-pgm20-2026-11-18-v1 --split val --ablate none --out /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/scores/val_none.json on atl1-1-03-004-23-0.pace.gatech.edu Wed Nov 25 03:47:41 PM EST 2026; source cb41ce6
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 8043.09it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+250/1000 acc 0.6760 (174s)
+500/1000 acc 0.6680 (346s)
+750/1000 acc 0.6627 (519s)
+1000/1000 acc 0.6670 (692s)
+{"split": "val", "ablate": "none", "checkpoint": "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/checkpoints/ep6_update3500", "count": 1000, "accuracy": 0.667, "loss": 1.0030453721166301, "seconds": 691.5594186782837}
+== done rc=0 Wed Nov 25 03:59:34 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 15:59:34
+Job ID:        7324508
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_val_none
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=01:35:04,vmem=0,walltime=00:11:53,mem=2444944K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 22:39:37
+Job ID:    7445889
+User ID:   psunkad3
+Account:   cse
+Job name:  h16s_e1_control
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== e1_control zero ckpt /storage/ice1/4/7/psunkad3/relvlm_runs/ivl_h16/runs/h16_e1_control/train/.checkpoints/best-4b34532efc9b486f9a7efe35ba89a244 on atl1-1-03-004-21-0.pace.gatech.edu Mon Nov 30 10:39:37 PM EST 2026
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 8667.61it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+250/5000 acc 0.2760 (175s)
+500/5000 acc 0.2600 (349s)
+750/5000 acc 0.2627 (534s)
+1000/5000 acc 0.2770 (706s)
+1250/5000 acc 0.2856 (880s)
+1500/5000 acc 0.2847 (1056s)
+1750/5000 acc 0.2840 (1268s)
+2000/5000 acc 0.2875 (1440s)
+2250/5000 acc 0.2889 (1611s)
+2500/5000 acc 0.2932 (1783s)
+2750/5000 acc 0.2964 (1955s)
+3000/5000 acc 0.2923 (2128s)
+3250/5000 acc 0.2920 (2304s)
+3500/5000 acc 0.2920 (2480s)
+3750/5000 acc 0.2944 (2658s)
+4000/5000 acc 0.2930 (2833s)
+4250/5000 acc 0.2953 (3003s)
+4500/5000 acc 0.2949 (3174s)
+4750/5000 acc 0.2931 (3346s)
+5000/5000 acc 0.2928 (3518s)
+{"split": "test", "ablate": "zero", "checkpoint": "/storage/ice1/4/7/psunkad3/relvlm_runs/ivl_h16/runs/h16_e1_control/train/.checkpoints/best-4b34532efc9b486f9a7efe35ba89a244", "count": 5000, "accuracy": 0.2928, "loss": 1.8438355732436758, "seconds": 3517.779961824417}
+== done rc=0 Mon Nov 30 11:38:42 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 23:38:42
+Job ID:        7445889
+User ID:       psunkad3
+Account:       cse
+Job name:      h16s_e1_control
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=07:52:48,vmem=0,walltime=00:59:06,mem=2487884K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 16:19:58
+Job ID:    7324512
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_test_shuffle_puzzle
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+== --plan /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/ep6-plan.json --checkpoint /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/checkpoints/ep6_update3500 --teacher_package /home/hice1/psunkad3/scratch/external_models/slotabstractor-pgm20-2026-11-18-v1 --npz_root /storage/ice1/4/7/psunkad3/pgm_data/test_full/neutral --list /storage/ice1/4/7/psunkad3/relationalreasoningVLM/results/splits/test5000.tsv --split test --ablate shuffle_puzzle --out /home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/scores/test_shuffle_puzzle.json on atl1-1-03-017-9-0.pace.gatech.edu Wed Nov 25 04:19:58 PM EST 2026; source cb41ce6
+NVIDIA H200
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 17593.77it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+250/5000 acc 0.4880 (152s)
+500/5000 acc 0.5060 (303s)
+750/5000 acc 0.5200 (454s)
+1000/5000 acc 0.5130 (605s)
+1250/5000 acc 0.5152 (756s)
+1500/5000 acc 0.5080 (907s)
+1750/5000 acc 0.5160 (1057s)
+2000/5000 acc 0.5175 (1208s)
+2250/5000 acc 0.5258 (1358s)
+2500/5000 acc 0.5284 (1508s)
+2750/5000 acc 0.5262 (1659s)
+3000/5000 acc 0.5267 (1810s)
+3250/5000 acc 0.5243 (1961s)
+3500/5000 acc 0.5203 (2112s)
+3750/5000 acc 0.5243 (2263s)
+4000/5000 acc 0.5232 (2414s)
+4250/5000 acc 0.5228 (2565s)
+4500/5000 acc 0.5231 (2715s)
+4750/5000 acc 0.5227 (2866s)
+5000/5000 acc 0.5212 (3017s)
+{"split": "test", "ablate": "shuffle_puzzle", "checkpoint": "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/checkpoints/ep6_update3500", "count": 5000, "accuracy": 0.5212, "loss": 2.541216504293841, "seconds": 3016.6809334754944}
+== done rc=0 Wed Nov 25 05:10:34 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 17:10:34
+Job ID:        7324512
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_test_shuffle_puzzle
+Resources:     cpu=8,gres/gpu:h200=1,mem=64G,node=1
+Rsrc Used:     cput=06:44:56,vmem=0,walltime=00:50:37,mem=2089600K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

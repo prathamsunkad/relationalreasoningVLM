@@ -1,0 +1,75 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 15:56:47
+Job ID:    7324591
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_ctrl_pilot
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+== control pilot on atl1-1-03-017-9-0.pace.gatech.edu Wed Nov 25 03:56:47 PM EST 2026; source f3b428c; 
+NVIDIA H200
+NVIDIA H200
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 348, in <module>
+[rank0]:     if __name__=='__main__':main()
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 336, in main
+[rank0]:     complete=run(plan,out,args.mode,args.seconds,args.resume)
+[rank0]:   File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py", line 212, in run
+[rank0]:     require_headroom(out, reserve_bytes=8*1024**3, reserve_files=2000)
+[rank0]:   File "/storage/ice1/4/7/psunkad3/relvlm_runs/ivl_h15/control/source/pgmvlm/storage.py", line 96, in require_headroom
+[rank0]:     raise StorageHeadroomError(f"Checkpoint storage headroom too low: personal {report['free_bytes']/GIB:.3f} GiB; require {reserve_bytes/GIB:.3f} GiB")
+[rank0]: pgmvlm.storage.StorageHeadroomError: Checkpoint storage headroom too low: personal 5.279 GiB; require 8.000 GiB
+[rank0]:[W1125 15:57:29.169263894 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1125 15:57:32.081000 2560354 torch/distributed/elastic/multiprocessing/api.py:897] Sending process 2560846 closing signal SIGTERM
+W1125 15:58:02.082000 2560354 torch/distributed/elastic/multiprocessing/api.py:916] Unable to shutdown process 2560846 via Signals.SIGTERM, forcefully exiting via Signals.SIGKILL
+E1125 15:58:02.499000 2560354 torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 2560845) of binary: /usr/bin/python
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 922, in <module>
+    main()
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 918, in main
+    run(args)
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 909, in run
+    elastic_launch(
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/hice1/psunkad3/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/control/source/tools/train_distributed_interleave.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-25_15:57:32
+  host      : atl1-1-03-017-9-0.pace.gatech.edu
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 2560845)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 15:58:02
+Job ID:        7324591
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_ctrl_pilot
+Resources:     cpu=8,gres/gpu:h200=2,mem=64G,node=1
+Rsrc Used:     cput=00:10:00,vmem=0,walltime=00:01:15,mem=2696132K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

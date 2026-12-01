@@ -1,0 +1,95 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 16:42:48
+Job ID:    7436807
+User ID:   psunkad3
+Account:   cse
+Job name:  h16_e2_control
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== h16_e2_control pilot on atl1-1-03-004-23-0.pace.gatech.edu Mon Nov 30 04:42:49 PM EST 2026; source f3b428c+h16; 
+NVIDIA L40S
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 203/753 [00:00<00:00, 1994.33it/s]Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 5469.20it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:  73%|███████▎  | 550/753 [00:00<00:00, 5497.93it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 6974.28it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+== done Mon Nov 30 04:44:54 PM EST 2026
+{
+  "complete": true,
+  "passed": true,
+  "mode": "pilot",
+  "plan_sha256": "3e08de56948d9f5d23c6eb97a5ae808b14a6378ab33f01a90453625f76a310be",
+  "world_size": 2,
+  "update": 16,
+  "examples": 256,
+  "best_loss": 1.4652624434120298,
+  "best_checkpoint": {
+    "directory": "best-9f160d38c2fe42a8a6ca59ab3ed7c924",
+    "manifest_sha256": "bd5d558a9c88744fd445ff9c5efba8685a70d09121878b392fea0efc8a410966"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 0,
+  "allocation_seconds": 103.71503034932539,
+  "stop_reason": "one_epoch",
+  "cached_joint_questions_per_second": 4.9491507010231395,
+  "uncached_joint_questions_per_second": null,
+  "new_cache_committed_questions": 0
+}
+== h16_e2_control train on atl1-1-03-004-23-0.pace.gatech.edu Mon Nov 30 04:44:54 PM EST 2026; source f3b428c+h16; 
+NVIDIA L40S
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 257/753 [00:00<00:00, 2495.87it/s]Loading weights:  52%|█████▏    | 389/753 [00:00<00:00, 3474.30it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 4149.85it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+Loading weights:  80%|████████  | 604/753 [00:00<00:00, 3056.73it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 3552.78it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in OpenGVLab/InternVL3_5-1B-HF - will assume that the vocabulary was not modified.
+  warnings.warn(
+== done Mon Nov 30 08:21:22 PM EST 2026
+{
+  "complete": true,
+  "passed": true,
+  "mode": "train",
+  "plan_sha256": "3e08de56948d9f5d23c6eb97a5ae808b14a6378ab33f01a90453625f76a310be",
+  "world_size": 2,
+  "update": 3750,
+  "examples": 60000,
+  "best_loss": 1.6754007102204977,
+  "best_checkpoint": {
+    "directory": "best-1f71476443a24c78b823c3121e31bac2",
+    "manifest_sha256": "265af1ab405d674d474b58f0920551ed5076e0e9a9907d36b3c6fdf02aa10c01"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 0,
+  "allocation_seconds": 12968.859981580172,
+  "stop_reason": "one_epoch",
+  "new_cache_committed_questions": 0
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 20:21:22
+Job ID:        7436807
+User ID:       psunkad3
+Account:       cse
+Job name:      h16_e2_control
+Resources:     cpu=8,gres/gpu:l40s=2,mem=64G,node=1
+Rsrc Used:     cput=1-05:08:32,vmem=0,walltime=03:38:34,mem=9629088K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 16:13:14
+Job ID:    7325040
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_diag
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/diag_banks.py", line 13, in <module>
+    banks = Banks(plan['cache_output'], val, plan, capacity=4)
+  File "/home/hice1/psunkad3/scratch/relvlm_runs/ivl_h15/source/tools/train_pretrained_connectors.py", line 125, in __init__
+    if not ready.get('complete') or ready['contract']!=cache_contract(plan) or ready['processed']!=len(rows):raise ValueError('Incomplete/wrong frozen cache')
+ValueError: Incomplete/wrong frozen cache
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 16:13:37
+Job ID:        7325040
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_diag
+Resources:     cpu=8,mem=32G,node=1
+Rsrc Used:     cput=00:03:04,vmem=0,walltime=00:00:23,mem=767692K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-3-1
+---------------------------------------

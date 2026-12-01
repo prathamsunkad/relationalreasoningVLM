@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-26-2026 03:37:20
+Job ID:    7322306
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_test
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== test on atl1-1-03-004-25-0.pace.gatech.edu Thu Nov 26 03:37:20 AM EST 2026
+NVIDIA L40S
+ls: cannot access '/home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_abstractor_pgm_pgm5*_best.pth.tar': No such file or directory
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+usage: run_pgm_jsonl.py [-h] --mode {train,test} --jsonl_root JSONL_ROOT
+                        --layout LAYOUT [--train_file TRAIN_FILE]
+                        [--val_file VAL_FILE] [--test_file TEST_FILE]
+                        [--n_train N_TRAIN] [--n_val N_VAL] [--n_test N_TEST]
+                        [--test_offset TEST_OFFSET] [--skip_val]
+                        --slot_checkpoint SLOT_CHECKPOINT
+                        [--model_checkpoint MODEL_CHECKPOINT]
+                        [--save_path SAVE_PATH] [--tag TAG] [--resume]
+                        [--max_hours MAX_HOURS] [--margin_min MARGIN_MIN]
+                        [--snapshot_every SNAPSHOT_EVERY]
+                        [--img_size IMG_SIZE] [--batch_size BATCH_SIZE]
+                        [--depth DEPTH] [--heads HEADS] [--mlp_dim MLP_DIM]
+                        [--num_slots NUM_SLOTS]
+                        [--num_iterations NUM_ITERATIONS] [--hid_dim HID_DIM]
+                        [--learning_rate LEARNING_RATE]
+                        [--num_epochs NUM_EPOCHS]
+                        [--apply_context_norm APPLY_CONTEXT_NORM]
+                        [--log_interval LOG_INTERVAL]
+                        [--num_workers NUM_WORKERS] [--seed SEED]
+                        [--image_key IMAGE_KEY] [--answer_key ANSWER_KEY]
+                        [--tf32]
+run_pgm_jsonl.py: error: argument --model_checkpoint: expected one argument
+== done rc=2 Thu Nov 26 03:37:25 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-26-2026 03:37:26
+Job ID:        7322306
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_test
+Resources:     cpu=16,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=00:01:20,vmem=0,walltime=00:00:05,mem=382708K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

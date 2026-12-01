@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 10:13:09
+Job ID:    7429599
+User ID:   psunkad3
+Account:   cse
+Job name:  h16_teacher_check
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+0 1
+200 62
+400 118
+600 176
+800 224
+{'questions': 1000, 'accuracy': 28.7, 'sa5_own_val': 30.6, 'ok': True}
+---------------------------------------
+Begin Slurm Epilog: Nov-30-2026 10:16:34
+Job ID:        7429599
+User ID:       psunkad3
+Account:       cse
+Job name:      h16_teacher_check
+Resources:     cpu=4,gres/gpu:l40s=1,mem=32G,node=1
+Rsrc Used:     cput=00:13:44,vmem=0,walltime=00:03:26,mem=1825140K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

@@ -1,0 +1,315 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 14:18:41
+Job ID:    7322296
+User ID:   psunkad3
+Account:   cse
+Job name:  sa5_ae
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== ae on atl1-1-03-004-25-0.pace.gatech.edu Wed Nov 25 02:18:41 PM EST 2026
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+pretraining on panels of 60000 training questions; device=cuda:0
+step 500 loss 0.12968 lr 1.99e-05
+step 1000 loss 0.06625 lr 3.97e-05
+step 1500 loss 0.15626 lr 5.94e-05
+step 2000 loss 0.14829 lr 7.89e-05
+step 2500 loss 0.13222 lr 9.83e-05
+step 3000 loss 0.08962 lr 1.18e-04
+step 3500 loss 0.12563 lr 1.37e-04
+step 4000 loss 0.14679 lr 1.56e-04
+step 4500 loss 0.14983 lr 1.74e-04
+step 5000 loss 0.13497 lr 1.93e-04
+step 5000: val MSE 0.11645 (best 0.11645)
+step 5500 loss 0.10898 lr 2.12e-04
+step 6000 loss 0.10668 lr 2.30e-04
+step 6500 loss 0.14052 lr 2.49e-04
+step 7000 loss 0.07045 lr 2.67e-04
+step 7500 loss 0.06930 lr 2.85e-04
+step 8000 loss 0.10055 lr 3.03e-04
+step 8500 loss 0.07371 lr 3.21e-04
+step 9000 loss 0.06136 lr 3.38e-04
+step 9500 loss 0.07111 lr 3.56e-04
+step 10000 loss 0.05552 lr 3.73e-04
+step 10000: val MSE 0.05920 (best 0.05920)
+step 10500 loss 0.06038 lr 3.72e-04
+step 11000 loss 0.03518 lr 3.71e-04
+step 11500 loss 0.05089 lr 3.69e-04
+step 12000 loss 0.05740 lr 3.68e-04
+step 12500 loss 0.05350 lr 3.67e-04
+step 13000 loss 0.05322 lr 3.66e-04
+step 13500 loss 0.04184 lr 3.64e-04
+step 14000 loss 0.03541 lr 3.63e-04
+step 14500 loss 0.03482 lr 3.62e-04
+step 15000 loss 0.03846 lr 3.61e-04
+step 15000: val MSE 0.04213 (best 0.04213)
+step 15500 loss 0.03814 lr 3.59e-04
+step 16000 loss 0.03572 lr 3.58e-04
+step 16500 loss 0.02971 lr 3.57e-04
+step 17000 loss 0.03526 lr 3.56e-04
+step 17500 loss 0.03433 lr 3.54e-04
+step 18000 loss 0.03279 lr 3.53e-04
+step 18500 loss 0.02882 lr 3.52e-04
+step 19000 loss 0.03423 lr 3.51e-04
+step 19500 loss 0.01893 lr 3.49e-04
+step 20000 loss 0.02961 lr 3.48e-04
+step 20000: val MSE 0.02583 (best 0.02583)
+step 20500 loss 0.02291 lr 3.47e-04
+step 21000 loss 0.03539 lr 3.46e-04
+step 21500 loss 0.03279 lr 3.45e-04
+step 22000 loss 0.02601 lr 3.43e-04
+step 22500 loss 0.02264 lr 3.42e-04
+step 23000 loss 0.02146 lr 3.41e-04
+step 23500 loss 0.02252 lr 3.40e-04
+step 24000 loss 0.01306 lr 3.39e-04
+step 24500 loss 0.02173 lr 3.38e-04
+step 25000 loss 0.02653 lr 3.36e-04
+step 25000: val MSE 0.02606 (best 0.02583)
+step 25500 loss 0.02447 lr 3.35e-04
+step 26000 loss 0.01709 lr 3.34e-04
+step 26500 loss 0.01339 lr 3.33e-04
+step 27000 loss 0.01589 lr 3.32e-04
+step 27500 loss 0.02468 lr 3.31e-04
+step 28000 loss 0.01519 lr 3.29e-04
+step 28500 loss 0.01752 lr 3.28e-04
+step 29000 loss 0.01233 lr 3.27e-04
+step 29500 loss 0.01625 lr 3.26e-04
+step 30000 loss 0.03780 lr 3.25e-04
+step 30000: val MSE 0.03012 (best 0.02583)
+step 30500 loss 0.01043 lr 3.24e-04
+step 31000 loss 0.02322 lr 3.23e-04
+step 31500 loss 0.01736 lr 3.22e-04
+step 32000 loss 0.01397 lr 3.20e-04
+step 32500 loss 0.01324 lr 3.19e-04
+step 33000 loss 0.01777 lr 3.18e-04
+step 33500 loss 0.01557 lr 3.17e-04
+step 34000 loss 0.02405 lr 3.16e-04
+step 34500 loss 0.01936 lr 3.15e-04
+step 35000 loss 0.01196 lr 3.14e-04
+step 35000: val MSE 0.01607 (best 0.01607)
+step 35500 loss 0.01869 lr 3.13e-04
+step 36000 loss 0.02184 lr 3.12e-04
+step 36500 loss 0.02417 lr 3.11e-04
+step 37000 loss 0.01583 lr 3.10e-04
+step 37500 loss 0.01509 lr 3.08e-04
+step 38000 loss 0.01700 lr 3.07e-04
+step 38500 loss 0.02007 lr 3.06e-04
+step 39000 loss 0.01642 lr 3.05e-04
+step 39500 loss 0.01648 lr 3.04e-04
+step 40000 loss 0.01602 lr 3.03e-04
+step 40000: val MSE 0.01629 (best 0.01607)
+step 40500 loss 0.02044 lr 3.02e-04
+step 41000 loss 0.02676 lr 3.01e-04
+step 41500 loss 0.01906 lr 3.00e-04
+step 42000 loss 0.01173 lr 2.99e-04
+step 42500 loss 0.01188 lr 2.98e-04
+step 43000 loss 0.01651 lr 2.97e-04
+step 43500 loss 0.01689 lr 2.96e-04
+step 44000 loss 0.00857 lr 2.95e-04
+step 44500 loss 0.01243 lr 2.94e-04
+step 45000 loss 0.01215 lr 2.93e-04
+step 45000: val MSE 0.01265 (best 0.01265)
+step 45500 loss 0.01678 lr 2.92e-04
+step 46000 loss 0.01279 lr 2.91e-04
+step 46500 loss 0.01189 lr 2.90e-04
+step 47000 loss 0.01876 lr 2.89e-04
+step 47500 loss 0.01193 lr 2.88e-04
+step 48000 loss 0.01458 lr 2.87e-04
+step 48500 loss 0.01395 lr 2.86e-04
+step 49000 loss 0.01130 lr 2.85e-04
+step 49500 loss 0.01259 lr 2.84e-04
+step 50000 loss 0.01330 lr 2.83e-04
+step 50000: val MSE 0.01284 (best 0.01265)
+step 50500 loss 0.01204 lr 2.82e-04
+step 51000 loss 0.01173 lr 2.81e-04
+step 51500 loss 0.01425 lr 2.80e-04
+step 52000 loss 0.02131 lr 2.79e-04
+step 52500 loss 0.01009 lr 2.78e-04
+step 53000 loss 0.01089 lr 2.77e-04
+step 53500 loss 0.01435 lr 2.76e-04
+step 54000 loss 0.01254 lr 2.75e-04
+step 54500 loss 0.02723 lr 2.74e-04
+step 55000 loss 0.01083 lr 2.73e-04
+step 55000: val MSE 0.01286 (best 0.01265)
+step 55500 loss 0.01264 lr 2.72e-04
+step 56000 loss 0.01129 lr 2.71e-04
+step 56500 loss 0.01169 lr 2.70e-04
+step 57000 loss 0.01548 lr 2.69e-04
+step 57500 loss 0.01035 lr 2.69e-04
+step 58000 loss 0.01161 lr 2.68e-04
+step 58500 loss 0.01099 lr 2.67e-04
+step 59000 loss 0.00967 lr 2.66e-04
+step 59500 loss 0.00998 lr 2.65e-04
+step 60000 loss 0.00685 lr 2.64e-04
+step 60000: val MSE 0.01294 (best 0.01265)
+step 60500 loss 0.01189 lr 2.63e-04
+step 61000 loss 0.01079 lr 2.62e-04
+step 61500 loss 0.00676 lr 2.61e-04
+step 62000 loss 0.01136 lr 2.60e-04
+step 62500 loss 0.00924 lr 2.59e-04
+step 63000 loss 0.01033 lr 2.58e-04
+step 63500 loss 0.01126 lr 2.58e-04
+step 64000 loss 0.00768 lr 2.57e-04
+step 64500 loss 0.01499 lr 2.56e-04
+step 65000 loss 0.01215 lr 2.55e-04
+step 65000: val MSE 0.00965 (best 0.00965)
+step 65500 loss 0.01471 lr 2.54e-04
+step 66000 loss 0.00962 lr 2.53e-04
+step 66500 loss 0.01434 lr 2.52e-04
+step 67000 loss 0.01258 lr 2.51e-04
+step 67500 loss 0.01701 lr 2.51e-04
+step 68000 loss 0.00612 lr 2.50e-04
+step 68500 loss 0.00912 lr 2.49e-04
+step 69000 loss 0.00976 lr 2.48e-04
+step 69500 loss 0.01434 lr 2.47e-04
+step 70000 loss 0.01185 lr 2.46e-04
+step 70000: val MSE 0.01024 (best 0.00965)
+step 70500 loss 0.00995 lr 2.45e-04
+step 71000 loss 0.01321 lr 2.45e-04
+step 71500 loss 0.01409 lr 2.44e-04
+step 72000 loss 0.01267 lr 2.43e-04
+step 72500 loss 0.00875 lr 2.42e-04
+step 73000 loss 0.00979 lr 2.41e-04
+step 73500 loss 0.01061 lr 2.40e-04
+step 74000 loss 0.00981 lr 2.39e-04
+step 74500 loss 0.01403 lr 2.39e-04
+step 75000 loss 0.00959 lr 2.38e-04
+step 75000: val MSE 0.00928 (best 0.00928)
+step 75500 loss 0.01064 lr 2.37e-04
+step 76000 loss 0.01066 lr 2.36e-04
+step 76500 loss 0.01073 lr 2.35e-04
+step 77000 loss 0.01183 lr 2.35e-04
+step 77500 loss 0.00871 lr 2.34e-04
+step 78000 loss 0.01110 lr 2.33e-04
+step 78500 loss 0.00749 lr 2.32e-04
+step 79000 loss 0.00765 lr 2.31e-04
+step 79500 loss 0.00897 lr 2.31e-04
+step 80000 loss 0.00666 lr 2.30e-04
+step 80000: val MSE 0.01173 (best 0.00928)
+step 80500 loss 0.00640 lr 2.29e-04
+step 81000 loss 0.00831 lr 2.28e-04
+step 81500 loss 0.00860 lr 2.27e-04
+step 82000 loss 0.01126 lr 2.27e-04
+step 82500 loss 0.00460 lr 2.26e-04
+step 83000 loss 0.01169 lr 2.25e-04
+step 83500 loss 0.00827 lr 2.24e-04
+step 84000 loss 0.01506 lr 2.23e-04
+step 84500 loss 0.00956 lr 2.23e-04
+step 85000 loss 0.01591 lr 2.22e-04
+step 85000: val MSE 0.01779 (best 0.00928)
+step 85500 loss 0.00969 lr 2.21e-04
+step 86000 loss 0.01449 lr 2.20e-04
+step 86500 loss 0.01324 lr 2.20e-04
+step 87000 loss 0.01003 lr 2.19e-04
+step 87500 loss 0.00673 lr 2.18e-04
+step 88000 loss 0.01007 lr 2.17e-04
+step 88500 loss 0.00727 lr 2.17e-04
+step 89000 loss 0.01809 lr 2.16e-04
+step 89500 loss 0.02319 lr 2.15e-04
+step 90000 loss 0.00429 lr 2.14e-04
+step 90000: val MSE 0.00907 (best 0.00907)
+step 90500 loss 0.00787 lr 2.14e-04
+step 91000 loss 0.00555 lr 2.13e-04
+step 91500 loss 0.01414 lr 2.12e-04
+step 92000 loss 0.00531 lr 2.11e-04
+step 92500 loss 0.00842 lr 2.11e-04
+step 93000 loss 0.00914 lr 2.10e-04
+step 93500 loss 0.01550 lr 2.09e-04
+step 94000 loss 0.00720 lr 2.08e-04
+step 94500 loss 0.01057 lr 2.08e-04
+step 95000 loss 0.00606 lr 2.07e-04
+step 95000: val MSE 0.01099 (best 0.00907)
+step 95500 loss 0.00718 lr 2.06e-04
+step 96000 loss 0.00815 lr 2.06e-04
+step 96500 loss 0.00666 lr 2.05e-04
+step 97000 loss 0.00932 lr 2.04e-04
+step 97500 loss 0.00918 lr 2.03e-04
+step 98000 loss 0.00461 lr 2.03e-04
+step 98500 loss 0.01001 lr 2.02e-04
+step 99000 loss 0.00813 lr 2.01e-04
+step 99500 loss 0.00795 lr 2.01e-04
+step 100000 loss 0.01093 lr 2.00e-04
+step 100000: val MSE 0.00825 (best 0.00825)
+step 100500 loss 0.01025 lr 1.99e-04
+step 101000 loss 0.00779 lr 1.99e-04
+step 101500 loss 0.00630 lr 1.98e-04
+step 102000 loss 0.00637 lr 1.97e-04
+step 102500 loss 0.00853 lr 1.97e-04
+step 103000 loss 0.00560 lr 1.96e-04
+step 103500 loss 0.00926 lr 1.95e-04
+step 104000 loss 0.00596 lr 1.95e-04
+step 104500 loss 0.01187 lr 1.94e-04
+step 105000 loss 0.00431 lr 1.93e-04
+step 105000: val MSE 0.00746 (best 0.00746)
+step 105500 loss 0.00913 lr 1.93e-04
+step 106000 loss 0.00689 lr 1.92e-04
+step 106500 loss 0.01094 lr 1.91e-04
+step 107000 loss 0.02227 lr 1.91e-04
+step 107500 loss 0.00698 lr 1.90e-04
+step 108000 loss 0.01101 lr 1.89e-04
+step 108500 loss 0.00821 lr 1.89e-04
+step 109000 loss 0.00557 lr 1.88e-04
+step 109500 loss 0.00931 lr 1.87e-04
+step 110000 loss 0.00782 lr 1.87e-04
+step 110000: val MSE 0.00765 (best 0.00746)
+step 110500 loss 0.00965 lr 1.86e-04
+step 111000 loss 0.00957 lr 1.85e-04
+step 111500 loss 0.00782 lr 1.85e-04
+step 112000 loss 0.00677 lr 1.84e-04
+step 112500 loss 0.00683 lr 1.83e-04
+step 113000 loss 0.00951 lr 1.83e-04
+step 113500 loss 0.01212 lr 1.82e-04
+step 114000 loss 0.00688 lr 1.82e-04
+step 114500 loss 0.00889 lr 1.81e-04
+step 115000 loss 0.00912 lr 1.80e-04
+step 115000: val MSE 0.00677 (best 0.00677)
+step 115500 loss 0.00829 lr 1.80e-04
+step 116000 loss 0.01061 lr 1.79e-04
+step 116500 loss 0.01419 lr 1.78e-04
+step 117000 loss 0.00697 lr 1.78e-04
+step 117500 loss 0.00884 lr 1.77e-04
+step 118000 loss 0.00564 lr 1.77e-04
+step 118500 loss 0.01334 lr 1.76e-04
+step 119000 loss 0.00893 lr 1.75e-04
+step 119500 loss 0.00610 lr 1.75e-04
+step 120000 loss 0.00989 lr 1.74e-04
+step 120000: val MSE 0.00770 (best 0.00677)
+step 120500 loss 0.01111 lr 1.74e-04
+step 121000 loss 0.01140 lr 1.73e-04
+step 121500 loss 0.00840 lr 1.72e-04
+step 122000 loss 0.00776 lr 1.72e-04
+step 122500 loss 0.00937 lr 1.71e-04
+step 123000 loss 0.00880 lr 1.71e-04
+step 123500 loss 0.00686 lr 1.70e-04
+step 124000 loss 0.00682 lr 1.69e-04
+step 124500 loss 0.00654 lr 1.69e-04
+step 125000 loss 0.00485 lr 1.68e-04
+step 125000: val MSE 0.00775 (best 0.00677)
+step 125500 loss 0.00404 lr 1.68e-04
+step 126000 loss 0.00582 lr 1.67e-04
+step 126500 loss 0.00744 lr 1.66e-04
+step 127000 loss 0.00694 lr 1.66e-04
+step 127500 loss 0.00579 lr 1.65e-04
+step 128000 loss 0.00640 lr 1.65e-04
+step 128500 loss 0.00691 lr 1.64e-04
+step 129000 loss 0.00763 lr 1.64e-04
+step 129500 loss 0.00643 lr 1.63e-04
+step 130000 loss 0.00525 lr 1.62e-04
+step 130000: val MSE 0.00683 (best 0.00677)
+stopping before walltime; rerun with --resume
+finished at step 130000; best checkpoint /home/hice1/psunkad3/scratch/relvlm_runs/sa5/weights/slot_ae_pgm5.pth.tar (val MSE 0.00677)
+== done rc=0 Wed Nov 25 08:01:26 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 20:01:26
+Job ID:        7322296
+User ID:       psunkad3
+Account:       cse
+Job name:      sa5_ae
+Resources:     cpu=16,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=3-19:24:00,vmem=0,walltime=05:42:45,mem=3684904K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-30-2026 23:39:35
+Job ID:    7445892
+User ID:   psunkad3
+Account:   cse
+Job name:  h16s_e2_start
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== e2_start zero ckpt /storage/ice1/4/7/psunkad3/relvlm_runs/ivl_h16/runs/h16_e2_start on atl1-1-03-004-27-0.pace.gatech.edu Mon Nov 30 11:39:35 PM EST 2026
+NVIDIA L40S
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+Loading weights:   0%|          | 0/753 [00:00<?, ?it/s]Loading weights: 100%|██████████| 753/753 [00:00<00:00, 7963.25it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+250/5000 acc 0.3480 (175s)
+500/5000 acc 0.3300 (357s)
+750/5000 acc 0.3253 (532s)
+1000/5000 acc 0.3320 (705s)
+1250/5000 acc 0.3360 (878s)
+1500/5000 acc 0.3353 (1050s)
+1750/5000 acc 0.3309 (1223s)
+2000/5000 acc 0.3345 (1393s)
+2250/5000 acc 0.3338 (1565s)
+2500/5000 acc 0.3348 (1737s)
+2750/5000 acc 0.3349 (1910s)
+3000/5000 acc 0.3280 (2084s)
+3250/5000 acc 0.3274 (2258s)
+3500/5000 acc 0.3277 (2430s)
+3750/5000 acc 0.3275 (2603s)
+4000/5000 acc 0.3257 (2775s)
+4250/5000 acc 0.3285 (2948s)
+4500/5000 acc 0.3304 (3120s)
+4750/5000 acc 0.3282 (3292s)
+5000/5000 acc 0.3294 (3463s)
+{"split": "test", "ablate": "zero", "checkpoint": "/storage/ice1/4/7/psunkad3/relvlm_runs/ivl_h16/runs/h16_e2_start", "count": 5000, "accuracy": 0.3294, "loss": 1.7452995329140686, "seconds": 3463.2198572158813}
+== done rc=0 Tue Dec  1 12:37:39 AM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-01-2026 00:37:40
+Job ID:        7445892
+User ID:       psunkad3
+Account:       cse
+Job name:      h16s_e2_start
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=07:44:40,vmem=0,walltime=00:58:05,mem=2594204K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

@@ -1,0 +1,43 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 16:26:01
+Job ID:    7325070
+User ID:   psunkad3
+Account:   cse
+Job name:  ivlh15_diag_gpu
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+/home/hice1/psunkad3/.local/lib/python3.10/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+pgm/neutral/validation/11723 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.028870582580566406 max|value| 21.355079650878906
+pgm/neutral/validation/6566 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.08791732788085938 max|value| 22.63521385192871
+pgm/neutral/validation/2906 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.08731460571289062 max|value| 21.15060806274414
+pgm/neutral/validation/15475 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.1314537525177002 max|value| 21.537155151367188
+pgm/neutral/validation/6069 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.10070085525512695 max|value| 19.755037307739258
+pgm/neutral/validation/4300 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.15384483337402344 max|value| 22.204551696777344
+pgm/neutral/validation/14053 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.18176421523094177 max|value| 23.979522705078125
+pgm/neutral/validation/8148 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.07839250564575195 max|value| 21.67518424987793
+pgm/neutral/validation/10315 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.11250591278076172 max|value| 22.831066131591797
+pgm/neutral/validation/11026 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.10460758209228516 max|value| 22.34429168701172
+pgm/neutral/validation/17402 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.21001720428466797 max|value| 22.480005264282227
+pgm/neutral/validation/17074 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.1031639575958252 max|value| 21.817668914794922
+pgm/neutral/validation/15282 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.1589488983154297 max|value| 22.87256622314453
+pgm/neutral/validation/2285 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.11940634250640869 max|value| 21.8920955657959
+pgm/neutral/validation/7950 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.47793442010879517 max|value| 24.887893676757812
+pgm/neutral/validation/6979 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.04245901107788086 max|value| 22.102767944335938
+pgm/neutral/validation/18015 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.14940166473388672 max|value| 21.584754943847656
+pgm/neutral/validation/17634 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.18105602264404297 max|value| 20.74071502685547
+pgm/neutral/validation/7233 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.5417470932006836 max|value| 22.47334098815918
+pgm/neutral/validation/4645 (1, 8, 9, 32) (1, 8, 9, 32) max|diff| 0.1435554027557373 max|value| 22.79526710510254
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 16:26:19
+Job ID:        7325070
+User ID:       psunkad3
+Account:       cse
+Job name:      ivlh15_diag_gpu
+Resources:     cpu=8,gres/gpu:h100=1,mem=32G,node=1
+Rsrc Used:     cput=00:02:32,vmem=0,walltime=00:00:19,mem=1589464K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-18-0
+---------------------------------------

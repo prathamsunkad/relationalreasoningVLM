@@ -1,0 +1,6 @@
+{
+  "reference": "relational/relvlm.py",
+  "mode": "pool",
+  "tokens": 1,
+  "input_dim": 32
+}
