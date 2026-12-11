@@ -1,0 +1,5 @@
+model_key,model,accuracy,ci_low,ci_high,correct,n
+lora,LoRA ep6,0.25764,0.25047,0.26495,3607,14000
+hybrid,Hybrid,0.25414,0.247,0.26142,3558,14000
+hybrid_zero,"Hybrid, SA input off",0.25793,0.25075,0.26524,3611,14000
+sa,Slot Abstractor,0.17014,0.16401,0.17646,2382,14000

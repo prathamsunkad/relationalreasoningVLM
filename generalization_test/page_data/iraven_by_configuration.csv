@@ -1,0 +1,8 @@
+configuration,label,n,lora,hybrid,hybrid_zero,sa
+center_single,Center,2000,0.349,0.3255,0.3425,0.211
+distribute_four,2x2 grid,2000,0.318,0.3085,0.324,0.1755
+distribute_nine,3x3 grid,2000,0.2685,0.2705,0.2665,0.1755
+left_center_single_right_center_single,Left-right,2000,0.2025,0.1865,0.196,0.15
+up_center_single_down_center_single,Up-down,2000,0.2215,0.2205,0.2265,0.144
+in_center_single_out_center_single,Out-in center,2000,0.2435,0.238,0.2385,0.157
+in_distribute_four_out_center_single,Out-in grid,2000,0.2005,0.2295,0.2115,0.178

@@ -1,0 +1,6 @@
+pope       lmms-lab/POPE       4db1276663dfa5eb8ad16a52d24c31a09e470896  data/test-*.parquet (9,000: adversarial/popular/random x 3,000)
+mmbench    lmms-lab/MMBench    56ba1af8954932c4804bd3f522e05ed96e63b654  en/dev-00000-of-00001.parquet (MMBench-EN dev, answers public)
+scienceqa  lmms-lab/ScienceQA  69dd4d6b67373d38f96a5badd5d24d0eb5bcdc50  ScienceQA-IMG/test-00000-of-00001.parquet
+ai2d       lmms-lab/ai2d       c83a9b9692933aff8349157c88a413df9d02c4e5  data/test-*.parquet
+mmstar     Lin-Chen/MMStar     bc98d668301da7b14f648724866e57302778ab27  mmstar.parquet (1,500, authors official)
+mmbench11  mm-eval/MMBench-V11 96f426d7e57ec290d87eab130e779fc744ac413d  en/dev-00000-of-00001.parquet (third-party repackaging of VLMEvalKit MMBench_DEV_EN_V11, includes its circular copies)

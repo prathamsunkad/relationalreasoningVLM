@@ -1,0 +1,19 @@
+task_key,task,model_key,model,accuracy,ci_low,ci_high,n,f1,yes_ratio,single_pass,valid_answer_rate,published_base
+pope_adversarial,POPE adversarial,base,Base InternVL3.5-1B,0.762,0.74643,0.7769,3000,0.80034,0.692,,1.0,
+pope_adversarial,POPE adversarial,lora,LoRA ep6,0.502,0.48412,0.51988,3000,0.10859,0.05867,,0.0,
+pope_adversarial,POPE adversarial,hybrid,Hybrid LoRA,0.49033,0.47247,0.50822,3000,0.3418,0.27433,,0.0,
+pope_popular,POPE popular,base,Base InternVL3.5-1B,0.808,0.79352,0.8217,3000,0.83236,0.64533,,1.0,
+pope_popular,POPE popular,lora,LoRA ep6,0.498,0.48012,0.51588,3000,0.10888,0.06333,,0.0,
+pope_popular,POPE popular,hybrid,Hybrid LoRA,0.47967,0.46183,0.49756,3000,0.3349,0.28233,,0.0,
+pope_random,POPE random,base,Base InternVL3.5-1B,0.91367,0.90308,0.9232,3000,0.91696,0.53967,,1.0,
+pope_random,POPE random,lora,LoRA ep6,0.505,0.48711,0.52287,3000,0.11025,0.05633,,0.0,
+pope_random,POPE random,hybrid,Hybrid LoRA,0.49033,0.47247,0.50822,3000,0.33952,0.27167,,0.0,
+mmbench11,MMBench v1.1 (CircularEval),base,Base InternVL3.5-1B,0.68344,0.65756,0.70822,1292,,,0.77012,1.0,0.699
+mmbench11,MMBench v1.1 (CircularEval),lora,LoRA ep6,0.0,0.0,0.00296,1292,,,0.32121,0.0,0.699
+mmbench11,MMBench v1.1 (CircularEval),hybrid,Hybrid LoRA,0.0,0.0,0.00296,1292,,,0.32121,0.0,0.699
+mmstar,MMStar,base,Base InternVL3.5-1B,0.48667,0.46144,0.51196,1500,,,,0.99733,0.519
+mmstar,MMStar,lora,LoRA ep6,0.286,0.2637,0.30939,1500,,,,0.0,0.519
+mmstar,MMStar,hybrid,Hybrid LoRA,0.286,0.2637,0.30939,1500,,,,0.0,0.519
+ai2d,AI2D,base,Base InternVL3.5-1B,0.68135,0.6647,0.69755,3088,,,,0.99968,0.711
+ai2d,AI2D,lora,LoRA ep6,0.24547,0.23061,0.26096,3088,,,,0.0,0.711
+ai2d,AI2D,hybrid,Hybrid LoRA,0.24547,0.23061,0.26096,3088,,,,0.0,0.711
