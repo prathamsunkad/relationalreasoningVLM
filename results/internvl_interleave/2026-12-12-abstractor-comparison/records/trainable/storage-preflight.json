@@ -1,0 +1,120 @@
+{
+  "pilot": {
+    "passed": true,
+    "policy": {
+      "reserve_bytes": 8589934592,
+      "reserve_files": 2000,
+      "reserve_metadata_files": 300
+    },
+    "before": {
+      "used_bytes": 312920731648,
+      "limit_bytes": 322122547200,
+      "free_bytes": 9201815552,
+      "used_files": 996650,
+      "limit_files": 1000000,
+      "free_files": 3350,
+      "metadata_targets": [
+        3
+      ],
+      "metadata_available_by_target": {
+        "3": 671
+      },
+      "metadata_free_files": 671,
+      "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/pilot",
+      "mount": "/storage/ice1",
+      "uid": 3184198,
+      "filesystem_free_bytes": 4228671400734720,
+      "filesystem_free_files": 874968021,
+      "checked_unix": 1796784875.4776313
+    },
+    "write_probe": {
+      "passed": true,
+      "files": 300,
+      "bytes": 960000,
+      "file_fsync": true,
+      "atomic_directory_rename": true,
+      "sha256_verified": true,
+      "temporary_files_removed": true
+    },
+    "after": {
+      "used_bytes": 312921989120,
+      "limit_bytes": 322122547200,
+      "free_bytes": 9200558080,
+      "used_files": 996650,
+      "limit_files": 1000000,
+      "free_files": 3350,
+      "metadata_targets": [
+        3
+      ],
+      "metadata_available_by_target": {
+        "3": 671
+      },
+      "metadata_free_files": 671,
+      "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/pilot",
+      "mount": "/storage/ice1",
+      "uid": 3184198,
+      "filesystem_free_bytes": 4228670022619136,
+      "filesystem_free_files": 874968021,
+      "checked_unix": 1796784876.9213345
+    }
+  },
+  "train": {
+    "passed": true,
+    "policy": {
+      "reserve_bytes": 8589934592,
+      "reserve_files": 2000,
+      "reserve_metadata_files": 300
+    },
+    "before": {
+      "used_bytes": 312921993216,
+      "limit_bytes": 322122547200,
+      "free_bytes": 9200553984,
+      "used_files": 996651,
+      "limit_files": 1000000,
+      "free_files": 3349,
+      "metadata_targets": [
+        3
+      ],
+      "metadata_available_by_target": {
+        "3": 670
+      },
+      "metadata_free_files": 670,
+      "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/train",
+      "mount": "/storage/ice1",
+      "uid": 3184198,
+      "filesystem_free_bytes": 4228670022619136,
+      "filesystem_free_files": 874968021,
+      "checked_unix": 1796784876.951684
+    },
+    "write_probe": {
+      "passed": true,
+      "files": 300,
+      "bytes": 960000,
+      "file_fsync": true,
+      "atomic_directory_rename": true,
+      "sha256_verified": true,
+      "temporary_files_removed": true
+    },
+    "after": {
+      "used_bytes": 312923172864,
+      "limit_bytes": 322122547200,
+      "free_bytes": 9199374336,
+      "used_files": 996651,
+      "limit_files": 1000000,
+      "free_files": 3349,
+      "metadata_targets": [
+        3
+      ],
+      "metadata_available_by_target": {
+        "3": 670
+      },
+      "metadata_free_files": 670,
+      "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/train",
+      "mount": "/storage/ice1",
+      "uid": 3184198,
+      "filesystem_free_bytes": 4228670760845312,
+      "filesystem_free_files": 874968010,
+      "checked_unix": 1796784878.2184184
+    }
+  }
+}

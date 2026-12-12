@@ -1,0 +1,201 @@
+{
+  "checked_utc": "2026-12-09T02:54:38.275591+00:00",
+  "ceiling_gpu_hours": 96,
+  "used_gpu_hours": 70.49638888888889,
+  "new_maximum_gpu_hours": 25,
+  "remaining_after_reservation": 0.5036111111111126,
+  "entries": [
+    {
+      "job": "7305934",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.20055555555555554
+    },
+    {
+      "job": "7305935",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522222222222222
+    },
+    {
+      "job": "7305936",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.524444444444445
+    },
+    {
+      "job": "7305937",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.526666666666666
+    },
+    {
+      "job": "7305938",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.531666666666666
+    },
+    {
+      "job": "7305939",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.528333333333333
+    },
+    {
+      "job": "7305940",
+      "state": "FAILED",
+      "consumed_gpu_hours": 2.1527777777777777
+    },
+    {
+      "job": "7305941",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305942",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305943",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305944",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305945",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305946",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7324410",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.06111111111111111
+    },
+    {
+      "job": "7369479",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.26
+    },
+    {
+      "job": "7369706",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522777777777778
+    },
+    {
+      "job": "7369707",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522777777777778
+    },
+    {
+      "job": "7369708",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.5344444444444445
+    },
+    {
+      "job": "7369709",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.538888888888889
+    },
+    {
+      "job": "7369710",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7369711",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7437425",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.06194444444444445
+    },
+    {
+      "job": "7622830",
+      "state": "FAILED",
+      "consumed_gpu_hours": 0.0077777777777777776
+    },
+    {
+      "job": "7622866",
+      "state": "CANCELLED",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7622867",
+      "state": "CANCELLED",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7622868",
+      "state": "CANCELLED",
+      "consumed_gpu_hours": 0.0
+    }
+  ],
+  "reserved_gpu_hours": 25,
+  "new_submissions": [
+    {
+      "job": "7650311",
+      "phase": "pilot",
+      "dependency": null,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:0",
+        "pilot.sbatch"
+      ],
+      "maximum_gpu_hours": 1
+    },
+    {
+      "job": "7650312",
+      "phase": "train",
+      "dependency": "7650311",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:1",
+        "--dependency=afterok:7650311",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7650313",
+      "phase": "train",
+      "dependency": "7650312",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:2",
+        "--dependency=afterok:7650312",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7650314",
+      "phase": "train",
+      "dependency": "7650313",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:3",
+        "--dependency=afterok:7650313",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    }
+  ]
+}

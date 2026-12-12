@@ -1,5 +1,7 @@
 # InternVL interleaving: epoch 6 then epoch 4
 
+> [Updated validation curves and records](../2026-12-12-abstractor-comparison/) cover the full observed epoch-6 history and the trainable Abstractor comparison.
+
 Snapshot: **2026-11-25 10:26 PM Eastern**. Training source:
 [`44ac9c7`](https://github.com/prathamsunkad/relationalreasoningVLM/commit/44ac9c74da42ed56d94d8798d24d2f8b0745a7a0)
 on `internvl-interleave-20pct` (renamed from `codex/internvl-interleave-20pct`).

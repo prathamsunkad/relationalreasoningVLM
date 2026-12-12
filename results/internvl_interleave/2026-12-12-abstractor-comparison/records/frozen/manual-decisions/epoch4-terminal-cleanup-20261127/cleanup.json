@@ -1,0 +1,94 @@
+{
+  "checked_utc": "2026-11-27T02:59:47.001690+00:00",
+  "reason": "Both attempts terminal; cancel unused pending continuations after wrapper cleanup failed on expired historical squeue ID. No training or checkpoints changed.",
+  "targets": [
+    "7305941",
+    "7305942",
+    "7305943",
+    "7305944",
+    "7305945",
+    "7305946"
+  ],
+  "before": {
+    "7305941": [
+      "7305941",
+      "PENDING",
+      "ivl2-train-07",
+      "yluo432"
+    ],
+    "7305942": [
+      "7305942",
+      "PENDING",
+      "ivl2-train-08",
+      "yluo432"
+    ],
+    "7305943": [
+      "7305943",
+      "PENDING",
+      "ivl2-train-09",
+      "yluo432"
+    ],
+    "7305944": [
+      "7305944",
+      "PENDING",
+      "ivl2-train-10",
+      "yluo432"
+    ],
+    "7305945": [
+      "7305945",
+      "PENDING",
+      "ivl2-train-11",
+      "yluo432"
+    ],
+    "7305946": [
+      "7305946",
+      "PENDING",
+      "ivl2-train-12",
+      "yluo432"
+    ]
+  },
+  "actions": [
+    {
+      "job": "7305941",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "job": "7305942",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "job": "7305943",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "job": "7305944",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "job": "7305945",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "job": "7305946",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "remaining_campaign_rows": [],
+  "quota": {
+    "returncode": 0,
+    "stdout": "Disk quotas for usr 3184198 (uid 3184198):\n      Filesystem  kbytes   bquota  blimit  bgrace   files   iquota  ilimit  igrace\n   /storage/ice1 276588680  314572800 314572800       -  986650  1000000 1000000       -\n",
+    "stderr": ""
+  }
+}

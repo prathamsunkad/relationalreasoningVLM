@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-07T21:16:20.748581+00:00",
+  "files": {
+    "source.tar.gz": "8888fbc24554bb5e8dd0c13ab4980c05ecc7c232940348199284dca9f615a97a",
+    "plan.json": "fcfd8a50bff64441e6c1937126065acc35013c5e4edcfe6f70ee0853b6d4fa37",
+    "campaign.json": "bd36bfcd7895763c30e54fae4e9d2421106a189bb14ec5e06f395f0f17d5fed7",
+    "pilot.sbatch": "bf4b9d0c9987b66b7c376a7fb7038af54b3df17621539cc34cf6cd7996eccfc7",
+    "train.sbatch": "d5177e8954d2f5c9166f879a8b80f2a6d191ff432c1e642cd04152675b52778e",
+    "cleanup-passed-pilot.py": "1f95c1ae1006b1a13fddc1ce1342c3988dedc27abc7e5810bec6658e3f240584",
+    "PROVENANCE.json": "20ed1e36db5d8175738ff0687c888d635c6efa90cbba0a18a3d84d897c2399a1"
+  },
+  "storage": {
+    "free_bytes": 9202855936,
+    "free_files": 3399
+  },
+  "budget": {
+    "checked_utc": "2026-12-07T21:16:20.748581+00:00",
+    "ceiling_gpu_hours": 96,
+    "used_gpu_hours": 70.48861111111111,
+    "new_maximum_gpu_hours": 25,
+    "remaining_after_reservation": 0.511388888888888,
+    "entries": [
+      {
+        "job": "7305934",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.20055555555555554
+      },
+      {
+        "job": "7305935",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522222222222222
+      },
+      {
+        "job": "7305936",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.524444444444445
+      },
+      {
+        "job": "7305937",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.526666666666666
+      },
+      {
+        "job": "7305938",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.531666666666666
+      },
+      {
+        "job": "7305939",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.528333333333333
+      },
+      {
+        "job": "7305940",
+        "state": "FAILED",
+        "consumed_gpu_hours": 2.1527777777777777
+      },
+      {
+        "job": "7305941",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305942",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305943",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305944",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305945",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305946",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7324410",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.06111111111111111
+      },
+      {
+        "job": "7369479",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.26
+      },
+      {
+        "job": "7369706",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522777777777778
+      },
+      {
+        "job": "7369707",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522777777777778
+      },
+      {
+        "job": "7369708",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.5344444444444445
+      },
+      {
+        "job": "7369709",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.538888888888889
+      },
+      {
+        "job": "7369710",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7369711",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7437425",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.06194444444444445
+      }
+    ]
+  },
+  "live_queue": ""
+}

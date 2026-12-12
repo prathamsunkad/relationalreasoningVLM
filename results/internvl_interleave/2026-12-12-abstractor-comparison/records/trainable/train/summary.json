@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "full_pass_complete": false,
+  "update_cap_reached": false,
+  "stop_reason": "allocation_boundary",
+  "passed": false,
+  "mode": "train",
+  "plan_sha256": "889af53a53acb34e7735b6e43f6a2af3c2b8dc3d0732858eca586be963b7f480",
+  "world_size": 2,
+  "update": 2809,
+  "examples": 44944,
+  "best_loss": 1.024279417374256,
+  "best_checkpoint": {
+    "directory": "best-4eb889eb85fb4a42993c7fd8b60a7a3f",
+    "manifest_sha256": "1162273908529675b0b68ea1233f9b5b4bcee90936445a1435182992f6c6d058"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "frozen_weights_unchanged": true,
+  "cache_extracted_this_allocation": 16576,
+  "frozen_teacher_unchanged": null,
+  "allocation_seconds": 13516.109388471115,
+  "execution_max_updates": 5000,
+  "teacher_frozen": false,
+  "frozen_slots_unchanged": true,
+  "standalone_classifier_frozen": true,
+  "abstractor_updated": true,
+  "trainable_components": [
+    "abstractor",
+    "connector",
+    "existing_language_LoRA"
+  ],
+  "feature_source": "live_abstractor",
+  "feature_cache": "frozen_slots_bounded_RAM_only",
+  "new_cache_committed_questions": 0
+}

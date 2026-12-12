@@ -1,0 +1,37 @@
+{
+  "status": "preparing",
+  "priority_order": [
+    6,
+    4
+  ],
+  "available_checkpoints": [
+    6,
+    4,
+    3,
+    2,
+    1
+  ],
+  "later_checkpoints_not_submitted": [
+    3,
+    2,
+    1
+  ],
+  "gpu_type": "H200",
+  "gpus_per_allocation": 2,
+  "allocation_hours": 4,
+  "initial_training_segments": 12,
+  "max_initial_training_gpu_hours": 96,
+  "max_pilot_gpu_hours": 1,
+  "global_batch_questions": 16,
+  "questions_per_rank": 8,
+  "old_queue": [
+    7305455,
+    7305456,
+    7305457,
+    7305458,
+    7305459,
+    7305460,
+    7305461
+  ],
+  "note": "Preserves the earlier96GPU-hour initial training ceiling; cancels unused pending segments when both priority checkpoints finish. No increase in scientific scope."
+}

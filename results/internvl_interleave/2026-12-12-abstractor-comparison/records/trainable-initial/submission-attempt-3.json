@@ -1,0 +1,16 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--nice=1000",
+    "--kill-on-invalid-dep=yes",
+    "--dependency=afterok:7622867",
+    "--comment=internvl-interleave-train-abstractor-2026-12-07:segment3",
+    "train.sbatch"
+  ],
+  "cwd": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-07",
+  "returncode": 0,
+  "stdout": "7622868\n",
+  "stderr": "",
+  "status": "confirmed"
+}

@@ -1,0 +1,37 @@
+{
+  "decision": "end_epoch6_attempt_and_prioritize_epoch4",
+  "authorized_by": "User requested moving to epoch4 after reviewing the flat validation curve, 2026-11-26.",
+  "created_utc": "2026-11-26T14:00:19.096814+00:00",
+  "stop_reason": "user_requested_priority_switch",
+  "not_automatic_plateau": true,
+  "full_pass_complete": false,
+  "update": 9641,
+  "examples": 154256,
+  "planned_examples": 240000,
+  "selected_validation_update": 3500,
+  "latest_validation_update": 9500,
+  "original_plan_sha256": "e81de310be2a03dec5090c7c231274cee3779240b759e1bada5f16e3f9f59bdd",
+  "unchanged_source_commit": "44ac9c74da42ed56d94d8798d24d2f8b0745a7a0",
+  "original_record_sha256": {
+    "epoch6/summary.json": "2dd5fb782473b9d98b6c17d4aab21b25380992b88e71f39611cbf36f0dd8bba1",
+    "epoch6/progress.json": "35d91ce52c7bc227bc217a132908457ac720c3c19c1f45529734de7c2755ac1a",
+    "epoch6/.checkpoints/last.json": "3c3314fd61b8f4377f8ba591eccca13e1532a14d09bf32648f8c948907fb3525",
+    "epoch6/best.json": "850e37bcd2f84f7608d47fba6ca7460345210a0dbb5003c5cfa28d2c623ae542",
+    "campaign-progress.json": "c3c23e20c063fa50ee7563bc3357e23868df6bcb10a0688ac5ba6a7dda0e9183",
+    "campaign-summary.json": "c3c23e20c063fa50ee7563bc3357e23868df6bcb10a0688ac5ba6a7dda0e9183"
+  },
+  "preserve_all_checkpoints_and_cache": true,
+  "queued_job_ids_preserved": [
+    "7305946",
+    "7305945",
+    "7305944",
+    "7305943",
+    "7305942",
+    "7305941",
+    "7305940",
+    "7305939"
+  ],
+  "next_checkpoint": "epoch4",
+  "next_job": "7305939",
+  "lifecycle_note": "complete=true in summary means this attempt is terminal by user decision; passed=false and full_pass_complete=false. It is not a completed epoch or detected automatic plateau."
+}

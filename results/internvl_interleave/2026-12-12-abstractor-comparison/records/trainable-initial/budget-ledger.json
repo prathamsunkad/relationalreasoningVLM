@@ -1,0 +1,174 @@
+{
+  "checked_utc": "2026-12-07T21:16:20.748581+00:00",
+  "ceiling_gpu_hours": 96,
+  "used_gpu_hours": 70.48861111111111,
+  "new_maximum_gpu_hours": 25,
+  "remaining_after_reservation": 0.511388888888888,
+  "entries": [
+    {
+      "job": "7305934",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.20055555555555554
+    },
+    {
+      "job": "7305935",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522222222222222
+    },
+    {
+      "job": "7305936",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.524444444444445
+    },
+    {
+      "job": "7305937",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.526666666666666
+    },
+    {
+      "job": "7305938",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.531666666666666
+    },
+    {
+      "job": "7305939",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.528333333333333
+    },
+    {
+      "job": "7305940",
+      "state": "FAILED",
+      "consumed_gpu_hours": 2.1527777777777777
+    },
+    {
+      "job": "7305941",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305942",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305943",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305944",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305945",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7305946",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7324410",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.06111111111111111
+    },
+    {
+      "job": "7369479",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.26
+    },
+    {
+      "job": "7369706",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522777777777778
+    },
+    {
+      "job": "7369707",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.522777777777778
+    },
+    {
+      "job": "7369708",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.5344444444444445
+    },
+    {
+      "job": "7369709",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 7.538888888888889
+    },
+    {
+      "job": "7369710",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7369711",
+      "state": "CANCELLED by 3184198",
+      "consumed_gpu_hours": 0.0
+    },
+    {
+      "job": "7437425",
+      "state": "COMPLETED",
+      "consumed_gpu_hours": 0.06194444444444445
+    }
+  ],
+  "reserved_gpu_hours": 25,
+  "new_submissions": [
+    {
+      "job": "7622830",
+      "phase": "pilot",
+      "dependency": null,
+      "maximum_gpu_hours": 1,
+      "reconciled_after_rpc_timeout": true
+    },
+    {
+      "job": "7622866",
+      "phase": "train",
+      "dependency": "7622830",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:7622830",
+        "--comment=internvl-interleave-train-abstractor-2026-12-07:segment1",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7622867",
+      "phase": "train",
+      "dependency": "7622866",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:7622866",
+        "--comment=internvl-interleave-train-abstractor-2026-12-07:segment2",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7622868",
+      "phase": "train",
+      "dependency": "7622867",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--dependency=afterok:7622867",
+        "--comment=internvl-interleave-train-abstractor-2026-12-07:segment3",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--nice=1000",
+    "--kill-on-invalid-dep=yes",
+    "pilot.sbatch"
+  ],
+  "cwd": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-07",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "sbatch: error: Batch job submission failed: Socket timed out on send/recv operation\n",
+  "status": "needs_reconciliation"
+}

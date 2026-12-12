@@ -1,0 +1,12 @@
+{
+  "update": 2809,
+  "examples": 44944,
+  "best_loss": 1.024279417374256,
+  "best_checkpoint": {
+    "directory": "best-4eb889eb85fb4a42993c7fd8b60a7a3f",
+    "manifest_sha256": "1162273908529675b0b68ea1233f9b5b4bcee90936445a1435182992f6c6d058"
+  },
+  "pending_validation": false,
+  "early_stopped": false,
+  "stop_reason": "allocation_boundary"
+}

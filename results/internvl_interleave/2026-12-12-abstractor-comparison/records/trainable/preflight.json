@@ -1,0 +1,273 @@
+{
+  "passed": true,
+  "checked_utc": "2026-12-09T02:54:38.275591+00:00",
+  "files": {
+    "source.tar.gz": "e7c41897730617c61710607cd3e2c377e52880e94a962c609b25c1d6a06e476d",
+    "plan.json": "319b183dd7fa864c996c346ba47e640385ce5e07363b105add98be44586905c7",
+    "campaign.json": "2b01d384c64314dd862e443152d45ce64ede21e0915757b70a8f22d547efd2fa",
+    "pilot.sbatch": "daf5a524a20df144a5b0ad7853044c567418b585b236d48766f3e2f598e10688",
+    "train.sbatch": "f757d735746d29b2b75e16e012bdb7ee4a7c73b532da56beb1f25ca55c02294d",
+    "cleanup-passed-pilot.py": "73650322aeb6a4e9e265bc0a116881adb7f97a95cd7540ab30023cb36b7b0a76",
+    "PROVENANCE.json": "0c4e7df4d600f627e89e12b9661b841f9eb288c10cdeb5ed7afcf0a29bac6cbf"
+  },
+  "storage": {
+    "pilot": {
+      "passed": true,
+      "policy": {
+        "reserve_bytes": 8589934592,
+        "reserve_files": 2000,
+        "reserve_metadata_files": 300
+      },
+      "before": {
+        "used_bytes": 312920731648,
+        "limit_bytes": 322122547200,
+        "free_bytes": 9201815552,
+        "used_files": 996650,
+        "limit_files": 1000000,
+        "free_files": 3350,
+        "metadata_targets": [
+          3
+        ],
+        "metadata_available_by_target": {
+          "3": 671
+        },
+        "metadata_free_files": 671,
+        "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/pilot",
+        "mount": "/storage/ice1",
+        "uid": 3184198,
+        "filesystem_free_bytes": 4228671400734720,
+        "filesystem_free_files": 874968021,
+        "checked_unix": 1796784875.4776313
+      },
+      "write_probe": {
+        "passed": true,
+        "files": 300,
+        "bytes": 960000,
+        "file_fsync": true,
+        "atomic_directory_rename": true,
+        "sha256_verified": true,
+        "temporary_files_removed": true
+      },
+      "after": {
+        "used_bytes": 312921989120,
+        "limit_bytes": 322122547200,
+        "free_bytes": 9200558080,
+        "used_files": 996650,
+        "limit_files": 1000000,
+        "free_files": 3350,
+        "metadata_targets": [
+          3
+        ],
+        "metadata_available_by_target": {
+          "3": 671
+        },
+        "metadata_free_files": 671,
+        "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/pilot",
+        "mount": "/storage/ice1",
+        "uid": 3184198,
+        "filesystem_free_bytes": 4228670022619136,
+        "filesystem_free_files": 874968021,
+        "checked_unix": 1796784876.9213345
+      }
+    },
+    "train": {
+      "passed": true,
+      "policy": {
+        "reserve_bytes": 8589934592,
+        "reserve_files": 2000,
+        "reserve_metadata_files": 300
+      },
+      "before": {
+        "used_bytes": 312921993216,
+        "limit_bytes": 322122547200,
+        "free_bytes": 9200553984,
+        "used_files": 996651,
+        "limit_files": 1000000,
+        "free_files": 3349,
+        "metadata_targets": [
+          3
+        ],
+        "metadata_available_by_target": {
+          "3": 670
+        },
+        "metadata_free_files": 670,
+        "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/train",
+        "mount": "/storage/ice1",
+        "uid": 3184198,
+        "filesystem_free_bytes": 4228670022619136,
+        "filesystem_free_files": 874968021,
+        "checked_unix": 1796784876.951684
+      },
+      "write_probe": {
+        "passed": true,
+        "files": 300,
+        "bytes": 960000,
+        "file_fsync": true,
+        "atomic_directory_rename": true,
+        "sha256_verified": true,
+        "temporary_files_removed": true
+      },
+      "after": {
+        "used_bytes": 312923172864,
+        "limit_bytes": 322122547200,
+        "free_bytes": 9199374336,
+        "used_files": 996651,
+        "limit_files": 1000000,
+        "free_files": 3349,
+        "metadata_targets": [
+          3
+        ],
+        "metadata_available_by_target": {
+          "3": 670
+        },
+        "metadata_free_files": 670,
+        "path": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/train",
+        "mount": "/storage/ice1",
+        "uid": 3184198,
+        "filesystem_free_bytes": 4228670760845312,
+        "filesystem_free_files": 874968010,
+        "checked_unix": 1796784878.2184184
+      }
+    }
+  },
+  "budget": {
+    "checked_utc": "2026-12-09T02:54:38.275591+00:00",
+    "ceiling_gpu_hours": 96,
+    "used_gpu_hours": 70.49638888888889,
+    "new_maximum_gpu_hours": 25,
+    "remaining_after_reservation": 0.5036111111111126,
+    "entries": [
+      {
+        "job": "7305934",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.20055555555555554
+      },
+      {
+        "job": "7305935",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522222222222222
+      },
+      {
+        "job": "7305936",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.524444444444445
+      },
+      {
+        "job": "7305937",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.526666666666666
+      },
+      {
+        "job": "7305938",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.531666666666666
+      },
+      {
+        "job": "7305939",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.528333333333333
+      },
+      {
+        "job": "7305940",
+        "state": "FAILED",
+        "consumed_gpu_hours": 2.1527777777777777
+      },
+      {
+        "job": "7305941",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305942",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305943",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305944",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305945",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7305946",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7324410",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.06111111111111111
+      },
+      {
+        "job": "7369479",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.26
+      },
+      {
+        "job": "7369706",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522777777777778
+      },
+      {
+        "job": "7369707",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.522777777777778
+      },
+      {
+        "job": "7369708",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.5344444444444445
+      },
+      {
+        "job": "7369709",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 7.538888888888889
+      },
+      {
+        "job": "7369710",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7369711",
+        "state": "CANCELLED by 3184198",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7437425",
+        "state": "COMPLETED",
+        "consumed_gpu_hours": 0.06194444444444445
+      },
+      {
+        "job": "7622830",
+        "state": "FAILED",
+        "consumed_gpu_hours": 0.0077777777777777776
+      },
+      {
+        "job": "7622866",
+        "state": "CANCELLED",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7622867",
+        "state": "CANCELLED",
+        "consumed_gpu_hours": 0.0
+      },
+      {
+        "job": "7622868",
+        "state": "CANCELLED",
+        "consumed_gpu_hours": 0.0
+      }
+    ]
+  },
+  "live_queue": ""
+}

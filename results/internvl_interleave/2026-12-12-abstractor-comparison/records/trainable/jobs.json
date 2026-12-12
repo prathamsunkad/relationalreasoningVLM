@@ -1,0 +1,77 @@
+{
+  "campaign": "internvl-interleave-train-abstractor-2026-12-08",
+  "created_utc": "2026-12-09T02:55:16.694883+00:00",
+  "pilot": "7650311",
+  "segments": [
+    "7650312",
+    "7650313",
+    "7650314"
+  ],
+  "jobs": [
+    {
+      "job": "7650311",
+      "phase": "pilot",
+      "dependency": null,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:0",
+        "pilot.sbatch"
+      ],
+      "maximum_gpu_hours": 1
+    },
+    {
+      "job": "7650312",
+      "phase": "train",
+      "dependency": "7650311",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:1",
+        "--dependency=afterok:7650311",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7650313",
+      "phase": "train",
+      "dependency": "7650312",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:2",
+        "--dependency=afterok:7650312",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    },
+    {
+      "job": "7650314",
+      "phase": "train",
+      "dependency": "7650313",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--nice=1000",
+        "--kill-on-invalid-dep=yes",
+        "--comment=internvl-interleave-train-abstractor-2026-12-08:3",
+        "--dependency=afterok:7650313",
+        "train.sbatch"
+      ],
+      "maximum_gpu_hours": 8
+    }
+  ],
+  "maximum_gpu_hours": 25,
+  "maximum_updates": 5000,
+  "priority": "nice=1000",
+  "plan_sha256": "319b183dd7fa864c996c346ba47e640385ce5e07363b105add98be44586905c7",
+  "source_sha256": "e7c41897730617c61710607cd3e2c377e52880e94a962c609b25c1d6a06e476d",
+  "complete_submission": true
+}

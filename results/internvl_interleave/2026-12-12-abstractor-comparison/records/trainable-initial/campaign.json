@@ -1,0 +1,28 @@
+{
+  "name": "InternVL epoch6 interleave: train Abstractor + connector + LoRA",
+  "models": [
+    {
+      "name": "epoch6",
+      "plan": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-07/plan.json"
+    }
+  ],
+  "validation_only": true,
+  "execution_limits": {
+    "max_updates": 5000
+  },
+  "resources": {
+    "pilot": {
+      "h200": 2,
+      "minutes": 30
+    },
+    "segment": {
+      "h200": 2,
+      "hours": 4
+    },
+    "max_training_segments": 3,
+    "maximum_new_gpu_hours": 25,
+    "shared_ceiling_gpu_hours": 96
+  },
+  "quota_service_root": "/storage/ice1/9/8/yluo432/vlm-benchmark/runs",
+  "submission_policy": "Fresh epoch6 experiment only. Pilot first; three afterok training segments. Exact-plan correctness gate, automatic checkpoint resume, cap/plateau completion skips subsequent work. No retries or baseline/test evaluations."
+}

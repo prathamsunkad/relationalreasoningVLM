@@ -1,0 +1,16 @@
+{
+  "source_commit": "44ac9c74da42ed56d94d8798d24d2f8b0745a7a0",
+  "passed_tests": 38,
+  "passed_subtests": 11,
+  "checks": [
+    "serial/two-rank/four-rank gradient and optimizer equivalence",
+    "production two-rank/four-rank checkpoint and RNG replay",
+    "two-GPU dispatcher and invalid-world rejection",
+    "concurrent cache publication",
+    "conservative validation stopping",
+    "shell syntax"
+  ],
+  "gpu_pilot_required": true,
+  "local_torch": "2.5.1",
+  "cluster_torch": "2.6.0+cu124"
+}

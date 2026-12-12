@@ -1,0 +1,10 @@
+{
+  "reference": "relational/relvlm.py",
+  "mode": "pool",
+  "tokens": 1,
+  "input_dim": 32,
+  "trainable_relations": true,
+  "abstractor_weights": "abstractor.safetensors",
+  "frozen_slots": true,
+  "standalone_classifier_frozen": true
+}

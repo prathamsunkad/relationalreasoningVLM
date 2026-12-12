@@ -1,0 +1,53 @@
+{
+  "mode": "train",
+  "campaign_sha256": "792e18ddd527d888d4660ab95d1752a75f6e249b01b57b41a02c8fcf9158dede",
+  "complete": false,
+  "status": "checkpointed_needs_continuation",
+  "models": {
+    "epoch6": {
+      "complete": false,
+      "passed": false,
+      "mode": "train",
+      "plan_sha256": "889af53a53acb34e7735b6e43f6a2af3c2b8dc3d0732858eca586be963b7f480",
+      "update": 2809,
+      "examples": 44944,
+      "stop_reason": "allocation_boundary",
+      "best_loss": 1.024279417374256,
+      "best_checkpoint": {
+        "directory": "best-4eb889eb85fb4a42993c7fd8b60a7a3f",
+        "manifest_sha256": "1162273908529675b0b68ea1233f9b5b4bcee90936445a1435182992f6c6d058"
+      },
+      "early_stopped": false
+    }
+  },
+  "invocations": [
+    {
+      "model": "epoch6",
+      "command": [
+        "/usr/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nnodes=1",
+        "--nproc_per_node=2",
+        "/tmp/internvl-connectors.OpXSz4vV/source/tools/train_distributed_interleave.py",
+        "--plan",
+        "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/plan.json",
+        "--output",
+        "/storage/ice1/9/8/yluo432/vlm-benchmark/runs/internvl-interleave-train-abstractor-2026-12-08/train",
+        "--mode",
+        "train",
+        "--seconds",
+        "13799",
+        "--resume",
+        "--max-updates",
+        "5000"
+      ],
+      "previous_update": 1898,
+      "remaining_seconds": 13799,
+      "status": "checkpointed",
+      "returncode": 0
+    }
+  ],
+  "current_model": "epoch6"
+}

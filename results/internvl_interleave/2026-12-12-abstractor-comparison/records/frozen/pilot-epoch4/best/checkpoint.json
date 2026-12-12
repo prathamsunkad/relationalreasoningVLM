@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "files": {
+    "README.md": "39ce5946cf0df268422b4034cea9bd795750bfffb0f147c832d8938e2faf9b96",
+    "selection.json": "daf649a6ac60b686430f6d1c9a30e7651e43562ad97b31d979cd06869bf5dfe8",
+    "adapter_config.json": "402c4d7b7fb13d134696d7e1a41a33085efd3d74f454204b00a277b7bae3f15a",
+    "connector.json": "329a5805378091f33a2dbe2ded105ad208f31f17e5badc548e5a652fe34185cb",
+    "connector.safetensors": "3317d16909eb8e4c62b49e313fb4756d4c709ba3b7dba04b611fa0bf24bf4122",
+    "adapter_model.safetensors": "0969643a12c166466106c929a710df42752d6e09a2f05a36289cef3a832f2a2c"
+  }
+}
