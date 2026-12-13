@@ -1,0 +1,27 @@
+test,scope,comparison,diff_points,b,c,p
+iraven:hybrid-lora,"I-RAVEN (14,000)",Hybrid vs LoRA ep6,-0.35,1511,1560,0.386
+iraven:hybrid-hybrid_zero,"I-RAVEN (14,000)","Hybrid vs Hybrid, SA input off",-0.38,1365,1418,0.324
+iraven:hybrid-sa,"I-RAVEN (14,000)",Hybrid vs Slot Abstractor,8.4,2051,875,1.43e-107
+iraven:sa-lora,"I-RAVEN (14,000)",Slot Abstractor vs LoRA ep6,-8.75,1653,2878,8.74e-75
+pgm:hybrid-lora,"PGM (5,000)",Hybrid vs LoRA ep6,5.78,561,272,6.67e-24
+pgm:hybrid-hybrid_zero,"PGM (5,000)","Hybrid vs Hybrid, SA input off",6.5,551,226,3.81e-32
+pgm:hybrid-sa,"PGM (5,000)",Hybrid vs Slot Abstractor,5.8,559,269,3.34e-24
+pgm:sa-lora,"PGM (5,000)",Slot Abstractor vs LoRA ep6,-0.02,708,709,1.0
+pope_adversarial:lora-base,POPE adversarial,LoRA ep6 vs Base InternVL3.5-1B,-26.0,615,1395,2.25e-69
+pope_adversarial:hybrid-base,POPE adversarial,Hybrid LoRA vs Base InternVL3.5-1B,-27.17,485,1300,9.01e-86
+pope_adversarial:hybrid-lora,POPE adversarial,Hybrid LoRA vs LoRA ep6,-1.17,316,351,0.188
+pope_popular:lora-base,POPE popular,LoRA ep6 vs Base InternVL3.5-1B,-31.0,481,1411,1.25e-105
+pope_popular:hybrid-base,POPE popular,Hybrid LoRA vs Base InternVL3.5-1B,-32.83,373,1358,3.1e-131
+pope_popular:hybrid-lora,POPE popular,Hybrid LoRA vs LoRA ep6,-1.83,308,363,0.037
+pope_random:lora-base,POPE random,LoRA ep6 vs Base InternVL3.5-1B,-40.87,183,1409,1.85e-234
+pope_random:hybrid-base,POPE random,Hybrid LoRA vs Base InternVL3.5-1B,-42.33,163,1433,9.56e-254
+pope_random:hybrid-lora,POPE random,Hybrid LoRA vs LoRA ep6,-1.47,310,354,0.0951
+mmbench11:lora-base,MMBench v1.1 (CircularEval),LoRA ep6 vs Base InternVL3.5-1B,-68.34,0,883,3.1e-266
+mmbench11:hybrid-base,MMBench v1.1 (CircularEval),Hybrid LoRA vs Base InternVL3.5-1B,-68.34,0,883,3.1e-266
+mmbench11:hybrid-lora,MMBench v1.1 (CircularEval),Hybrid LoRA vs LoRA ep6,0.0,0,0,1.0
+mmstar:lora-base,MMStar,LoRA ep6 vs Base InternVL3.5-1B,-20.07,248,549,5.45e-27
+mmstar:hybrid-base,MMStar,Hybrid LoRA vs Base InternVL3.5-1B,-20.07,248,549,5.45e-27
+mmstar:hybrid-lora,MMStar,Hybrid LoRA vs LoRA ep6,0.0,0,0,1.0
+ai2d:lora-base,AI2D,LoRA ep6 vs Base InternVL3.5-1B,-43.59,263,1609,1.71e-235
+ai2d:hybrid-base,AI2D,Hybrid LoRA vs Base InternVL3.5-1B,-43.59,263,1609,1.71e-235
+ai2d:hybrid-lora,AI2D,Hybrid LoRA vs LoRA ep6,0.0,0,0,1.0

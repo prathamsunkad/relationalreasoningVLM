@@ -1,0 +1,136 @@
+{
+ "iraven": {
+  "iraven_center_single": {
+   "n": 2000,
+   "first": "IRAVEN_test_00001.npz",
+   "last": "IRAVEN_test_02000.npz",
+   "target_hist": [
+    251,
+    275,
+    243,
+    241,
+    246,
+    286,
+    227,
+    231
+   ]
+  },
+  "iraven_distribute_four": {
+   "n": 2000,
+   "first": "IRAVEN_test_02001.npz",
+   "last": "IRAVEN_test_04000.npz",
+   "target_hist": [
+    224,
+    270,
+    250,
+    226,
+    232,
+    259,
+    275,
+    264
+   ]
+  },
+  "iraven_distribute_nine": {
+   "n": 2000,
+   "first": "IRAVEN_test_04001.npz",
+   "last": "IRAVEN_test_06000.npz",
+   "target_hist": [
+    241,
+    230,
+    234,
+    270,
+    238,
+    241,
+    298,
+    248
+   ]
+  },
+  "iraven_in_center_single_out_center_single": {
+   "n": 2000,
+   "first": "IRAVEN_test_06001.npz",
+   "last": "IRAVEN_test_08000.npz",
+   "target_hist": [
+    248,
+    283,
+    268,
+    247,
+    247,
+    226,
+    250,
+    231
+   ]
+  },
+  "iraven_in_distribute_four_out_center_single": {
+   "n": 2000,
+   "first": "IRAVEN_test_08001.npz",
+   "last": "IRAVEN_test_10000.npz",
+   "target_hist": [
+    248,
+    244,
+    224,
+    257,
+    261,
+    247,
+    270,
+    249
+   ]
+  },
+  "iraven_left_center_single_right_center_single": {
+   "n": 2000,
+   "first": "IRAVEN_test_10001.npz",
+   "last": "IRAVEN_test_12000.npz",
+   "target_hist": [
+    262,
+    233,
+    259,
+    277,
+    243,
+    230,
+    235,
+    261
+   ]
+  },
+  "iraven_up_center_single_down_center_single": {
+   "n": 2000,
+   "first": "IRAVEN_test_12001.npz",
+   "last": "IRAVEN_test_14000.npz",
+   "target_hist": [
+    242,
+    263,
+    288,
+    257,
+    231,
+    261,
+    224,
+    234
+   ]
+  }
+ },
+ "pgm": {
+  "pgm5000_0": {
+   "n": 1000,
+   "first": "PGM_neutral_test_189.npz",
+   "last": "PGM_neutral_test_39992.npz"
+  },
+  "pgm5000_1": {
+   "n": 1000,
+   "first": "PGM_neutral_test_40060.npz",
+   "last": "PGM_neutral_test_80927.npz"
+  },
+  "pgm5000_2": {
+   "n": 1000,
+   "first": "PGM_neutral_test_80954.npz",
+   "last": "PGM_neutral_test_121060.npz"
+  },
+  "pgm5000_3": {
+   "n": 1000,
+   "first": "PGM_neutral_test_121140.npz",
+   "last": "PGM_neutral_test_160780.npz"
+  },
+  "pgm5000_4": {
+   "n": 1000,
+   "first": "PGM_neutral_test_160820.npz",
+   "last": "PGM_neutral_test_199997.npz"
+  }
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "missing": [],
+ "tasks": {
+  "pope_adversarial": {
+   "base": {
+    "task": "pope_adversarial",
+    "model": "base",
+    "adapter": null,
+    "count": 3000,
+    "accuracy": 0.762,
+    "in_format": 1.0,
+    "seconds": 277.272173166275,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.6893063583815029,
+    "recall": 0.954,
+    "f1": 0.8003355704697986,
+    "yes_ratio": 0.692,
+    "ci95": [
+     0.7464318182111588,
+     0.7768980404604836
+    ]
+   },
+   "lora": {
+    "task": "pope_adversarial",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 3000,
+    "accuracy": 0.502,
+    "in_format": 0.0,
+    "seconds": 424.05712127685547,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.5170454545454546,
+    "recall": 0.06066666666666667,
+    "f1": 0.10859188544152745,
+    "yes_ratio": 0.058666666666666666,
+    "ci95": [
+     0.4841167596948285,
+     0.5198781247225123
+    ]
+   },
+   "hybrid": {
+    "task": "pope_adversarial",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 3000,
+    "accuracy": 0.49033333333333334,
+    "in_format": 0.0,
+    "seconds": 424.2519645690918,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.4823815309842041,
+    "recall": 0.26466666666666666,
+    "f1": 0.3417993973310375,
+    "yes_ratio": 0.2743333333333333,
+    "ci95": [
+     0.4724682083787448,
+     0.5082231836041082
+    ]
+   }
+  },
+  "pope_popular": {
+   "base": {
+    "task": "pope_popular",
+    "model": "base",
+    "adapter": null,
+    "count": 3000,
+    "accuracy": 0.808,
+    "in_format": 1.0,
+    "seconds": 277.8766932487488,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.7386363636363636,
+    "recall": 0.9533333333333334,
+    "f1": 0.8323632130384169,
+    "yes_ratio": 0.6453333333333333,
+    "ci95": [
+     0.7935150421565575,
+     0.821697158113923
+    ]
+   },
+   "lora": {
+    "task": "pope_popular",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 3000,
+    "accuracy": 0.498,
+    "in_format": 0.0,
+    "seconds": 424.0645260810852,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.4842105263157895,
+    "recall": 0.06133333333333333,
+    "f1": 0.10887573964497041,
+    "yes_ratio": 0.06333333333333334,
+    "ci95": [
+     0.4801218752774878,
+     0.5158832403051715
+    ]
+   },
+   "hybrid": {
+    "task": "pope_popular",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 3000,
+    "accuracy": 0.4796666666666667,
+    "in_format": 0.0,
+    "seconds": 428.6829695701599,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.4639905548996458,
+    "recall": 0.262,
+    "f1": 0.33489561141883256,
+    "yes_ratio": 0.2823333333333333,
+    "ci95": [
+     0.4618266181495972,
+     0.4975587236074383
+    ]
+   }
+  },
+  "pope_random": {
+   "base": {
+    "task": "pope_random",
+    "model": "base",
+    "adapter": null,
+    "count": 3000,
+    "accuracy": 0.9136666666666666,
+    "in_format": 1.0,
+    "seconds": 289.7246677875519,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.8832612723903644,
+    "recall": 0.9533333333333334,
+    "f1": 0.9169605642834242,
+    "yes_ratio": 0.5396666666666666,
+    "ci95": [
+     0.903079845733705,
+     0.92319541458628
+    ]
+   },
+   "lora": {
+    "task": "pope_random",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 3000,
+    "accuracy": 0.505,
+    "in_format": 0.0,
+    "seconds": 450.9310953617096,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.5443786982248521,
+    "recall": 0.06133333333333333,
+    "f1": 0.1102456560814859,
+    "yes_ratio": 0.05633333333333333,
+    "ci95": [
+     0.4871136730637804,
+     0.5228735379795715
+    ]
+   },
+   "hybrid": {
+    "task": "pope_random",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 3000,
+    "accuracy": 0.49033333333333334,
+    "in_format": 0.0,
+    "seconds": 459.1694474220276,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "precision": 0.4822085889570552,
+    "recall": 0.262,
+    "f1": 0.33952483801295896,
+    "yes_ratio": 0.27166666666666667,
+    "ci95": [
+     0.4724682083787448,
+     0.5082231836041082
+    ]
+   }
+  },
+  "mmbench11": {
+   "base": {
+    "task": "mmbench11",
+    "model": "base",
+    "adapter": null,
+    "count": 4876,
+    "accuracy": 0.68343653250774,
+    "in_format": 1.0,
+    "seconds": 426.78105115890503,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "accuracy_per_rotation": 0.772149302707137,
+    "accuracy_single": 0.7701238390092879,
+    "accuracy_circular": 0.68343653250774,
+    "questions": 1292,
+    "ci95": [
+     0.6575612941673513,
+     0.7082241536836823
+    ]
+   },
+   "lora": {
+    "task": "mmbench11",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 4876,
+    "accuracy": 0.0,
+    "in_format": 0.0,
+    "seconds": 695.5653462409973,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "accuracy_per_rotation": 0.2649712879409352,
+    "accuracy_single": 0.32120743034055727,
+    "accuracy_circular": 0.0,
+    "questions": 1292,
+    "ci95": [
+     0.0,
+     0.0029645598659589255
+    ]
+   },
+   "hybrid": {
+    "task": "mmbench11",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 4876,
+    "accuracy": 0.0,
+    "in_format": 0.0,
+    "seconds": 705.3328835964203,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "accuracy_per_rotation": 0.2649712879409352,
+    "accuracy_single": 0.32120743034055727,
+    "accuracy_circular": 0.0,
+    "questions": 1292,
+    "ci95": [
+     0.0,
+     0.0029645598659589255
+    ]
+   }
+  },
+  "mmstar": {
+   "base": {
+    "task": "mmstar",
+    "model": "base",
+    "adapter": null,
+    "count": 1500,
+    "accuracy": 0.4866666666666667,
+    "in_format": 0.9973333333333333,
+    "seconds": 137.4090871810913,
+    "gpu": "NVIDIA H200",
+    "ci95": [
+     0.46143853958989217,
+     0.5119629143930273
+    ]
+   },
+   "lora": {
+    "task": "mmstar",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 1500,
+    "accuracy": 0.286,
+    "in_format": 0.0,
+    "seconds": 211.35288166999817,
+    "gpu": "NVIDIA H200",
+    "ci95": [
+     0.26370059768781734,
+     0.30939273873804024
+    ]
+   },
+   "hybrid": {
+    "task": "mmstar",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 1500,
+    "accuracy": 0.286,
+    "in_format": 0.0,
+    "seconds": 207.22905611991882,
+    "gpu": "NVIDIA H200",
+    "ci95": [
+     0.26370059768781734,
+     0.30939273873804024
+    ]
+   }
+  },
+  "ai2d": {
+   "base": {
+    "task": "ai2d",
+    "model": "base",
+    "adapter": null,
+    "count": 3088,
+    "accuracy": 0.6813471502590673,
+    "in_format": 0.9996761658031088,
+    "seconds": 287.0811207294464,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "ci95": [
+     0.6646958414080111,
+     0.6975478129887729
+    ]
+   },
+   "lora": {
+    "task": "ai2d",
+    "model": "lora",
+    "adapter": "/home/hice1/khsieh37/scratch/pgm-lora-v1/adapters/internvl35_1b_pgm_ep6",
+    "count": 3088,
+    "accuracy": 0.24546632124352333,
+    "in_format": 0.0,
+    "seconds": 432.30342078208923,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "ci95": [
+     0.23060938175747447,
+     0.2609557747498964
+    ]
+   },
+   "hybrid": {
+    "task": "ai2d",
+    "model": "hybrid",
+    "adapter": "/home/hice1/khsieh37/scratch/ivl_h15_ep6_hybrid/checkpoint",
+    "count": 3088,
+    "accuracy": 0.24546632124352333,
+    "in_format": 0.0,
+    "seconds": 431.7359654903412,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "ci95": [
+     0.23060938175747447,
+     0.2609557747498964
+    ]
+   }
+  }
+ },
+ "mcnemar": {
+  "pope_adversarial:lora_vs_base": {
+   "diff_points": -26.0,
+   "b": 615,
+   "c": 1395,
+   "p": 2.253846022289717e-69
+  },
+  "pope_adversarial:hybrid_vs_base": {
+   "diff_points": -27.166666666666668,
+   "b": 485,
+   "c": 1300,
+   "p": 9.006801126264027e-86
+  },
+  "pope_adversarial:hybrid_vs_lora": {
+   "diff_points": -1.1666666666666667,
+   "b": 316,
+   "c": 351,
+   "p": 0.18797084197989905
+  },
+  "pope_popular:lora_vs_base": {
+   "diff_points": -31.0,
+   "b": 481,
+   "c": 1411,
+   "p": 1.2493342161154877e-105
+  },
+  "pope_popular:hybrid_vs_base": {
+   "diff_points": -32.833333333333336,
+   "b": 373,
+   "c": 1358,
+   "p": 3.1033655263133515e-131
+  },
+  "pope_popular:hybrid_vs_lora": {
+   "diff_points": -1.8333333333333333,
+   "b": 308,
+   "c": 363,
+   "p": 0.037022599674543924
+  },
+  "pope_random:lora_vs_base": {
+   "diff_points": -40.86666666666667,
+   "b": 183,
+   "c": 1409,
+   "p": 1.8484599844573115e-234
+  },
+  "pope_random:hybrid_vs_base": {
+   "diff_points": -42.333333333333336,
+   "b": 163,
+   "c": 1433,
+   "p": 9.563440833490368e-254
+  },
+  "pope_random:hybrid_vs_lora": {
+   "diff_points": -1.4666666666666666,
+   "b": 310,
+   "c": 354,
+   "p": 0.09509803777517674
+  },
+  "mmbench11:lora_vs_base": {
+   "diff_points": -68.343653250774,
+   "b": 0,
+   "c": 883,
+   "p": 3.10130032290503e-266
+  },
+  "mmbench11:hybrid_vs_base": {
+   "diff_points": -68.343653250774,
+   "b": 0,
+   "c": 883,
+   "p": 3.10130032290503e-266
+  },
+  "mmbench11:hybrid_vs_lora": {
+   "diff_points": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "mmstar:lora_vs_base": {
+   "diff_points": -20.066666666666666,
+   "b": 248,
+   "c": 549,
+   "p": 5.448973428664837e-27
+  },
+  "mmstar:hybrid_vs_base": {
+   "diff_points": -20.066666666666666,
+   "b": 248,
+   "c": 549,
+   "p": 5.448973428664837e-27
+  },
+  "mmstar:hybrid_vs_lora": {
+   "diff_points": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "ai2d:lora_vs_base": {
+   "diff_points": -43.5880829015544,
+   "b": 263,
+   "c": 1609,
+   "p": 1.7117234998432347e-235
+  },
+  "ai2d:hybrid_vs_base": {
+   "diff_points": -43.5880829015544,
+   "b": 263,
+   "c": 1609,
+   "p": 1.7117234998432347e-235
+  },
+  "ai2d:hybrid_vs_lora": {
+   "diff_points": 0.0,
+   "b": 0,
+   "c": 0,
+   "p": 1.0
+  }
+ }
+}

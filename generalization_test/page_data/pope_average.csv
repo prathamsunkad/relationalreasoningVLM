@@ -1,0 +1,4 @@
+model_key,model,f1_avg,published_base
+base,Base InternVL3.5-1B,0.84989,0.868
+lora,LoRA ep6,0.10924,
+hybrid,Hybrid LoRA,0.33874,
