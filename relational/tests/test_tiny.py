@@ -371,6 +371,21 @@ def test_cli(fam):
     assert any(json.loads(l).get("val") == "fit" for l in open(f"{out}/s1/metrics.jsonl"))
     o = run("train_stage1.py", *s1, "--out_dir", f"{out}/s1", "--max_steps", "4")          # resume 2 -> 4
     assert "resumed at step 2" in o
+    # until convergence: nothing can gain 1.0 accuracy or 100 CE, so the plateau fires at the first check (step 4,
+    # once a val exists plateau_steps back), anneals 2 steps and stops at 6 well before the cap; a rerun is a no-op
+    pl = [*s1, "--out_dir", f"{out}/s1p", "--max_steps", "40", "--plateau_steps", "2", "--plateau_acc", "1.0",
+          "--plateau_ce", "100", "--anneal_steps", "2", "--fit_eval_samples", "4"]
+    o = run("train_stage1.py", *pl)
+    dn = json.load(open(f"{out}/s1p/done.json"))
+    assert "annealing from step 4" in o and dn["step"] == 6 and os.path.exists(f"{out}/s1p/final.pt"), (o[-800:], dn)
+    assert "already finished" in run("train_stage1.py", *pl)
+    vr = [json.loads(l) for l in open(f"{out}/s1p/metrics.jsonl") if '"val": "pgm"' in l]
+    assert [r["step"] for r in vr] == [2, 4, 6] and all("llm_ce" in r and r["llm_ce"] > 0 for r in vr), vr
+    lrs = [json.loads(l)["lr"] for l in open(f"{out}/s1p/metrics.jsonl") if '"val"' not in l]
+    assert lrs[1] == lrs[3] > lrs[5], lrs                         # constant until the anneal, then decaying
+    o = run("train_stage1.py", *s1, "--out_dir", f"{out}/s1q", "--max_steps", "6", "--plateau_steps", "100",
+            "--anneal_steps", "2")                                # never plateaus: the cap forces the anneal
+    assert "annealing from step 4" in o and "step cap reached" in o and os.path.exists(f"{out}/s1q/final.pt"), o[-800:]
     ft = ["--finetune_slots", "--slot_lr", "1e-4"]
     o = run("train_stage1.py", *s1, *ft, "--out_dir", f"{out}/s1", "--max_steps", "6")     # frozen state -> fine-tuning
     assert "resumed at step 4" in o and "slot attention group added" in o

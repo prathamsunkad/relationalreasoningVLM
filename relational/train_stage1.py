@@ -109,6 +109,14 @@ def parse():
                     help="continuing a finished run past its old end: from this step, ramp every group's LR linearly "
                          "from 10%% of its schedule back up to 100%% over --rewarm_steps (0 = off)")
     ap.add_argument("--rewarm_steps", type=int, default=2000)
+    # train until convergence (opt-in): warm up, hold every rate constant until validation stops improving, then cosine
+    # to 10% over --anneal_steps and stop (final.pt + done.json). "Stops improving" = over the last --plateau_steps
+    # steps neither the best val accuracy rose by --plateau_acc nor the lowest val cross-entropy fell by --plateau_ce.
+    # --max_steps caps it: the anneal starts by max_steps - anneal_steps at the latest. Replaces --lr_schedule.
+    ap.add_argument("--plateau_steps", type=int, default=0, help="0 = off (fixed --max_steps schedule)")
+    ap.add_argument("--plateau_acc", type=float, default=0.01)
+    ap.add_argument("--plateau_ce", type=float, default=0.01)
+    ap.add_argument("--anneal_steps", type=int, default=3000)
     ap.add_argument("--weight_decay", type=float, default=0.01)
     ap.add_argument("--max_grad_norm", type=float, default=1.0)
     ap.add_argument("--dtype", default="bf16", choices=list(DTYPES))
@@ -151,9 +159,13 @@ def evaluate(rv, bb, st, loader, device, dtype, use_llm, on_record=None):
                 rec[f"{key}_pred"], rec[f"{key}_scores"] = pred, [round(float(v), 4) for v in x.reshape(-1)]
                 tot[f"{key}_correct"] += pred == r["label"]
                 tot[f"{key}_n"] += 1
+                if r["loss"] == "ce":                                  # the training loss, for plateau detection
+                    tot[f"{key}_ce"] += float(torch.logsumexp(x.reshape(-1), 0) - x.reshape(-1)[r["label"]])
+                    tot[f"{key}_ce_n"] += 1
             if on_record:
                 on_record(rec)
     out = {f"{k}_acc": tot[f"{k}_correct"] / tot[f"{k}_n"] for k in ("llm", "aux") if tot[f"{k}_n"]}
+    out.update({f"{k}_ce": tot[f"{k}_ce"] / tot[f"{k}_ce_n"] for k in ("llm", "aux") if tot[f"{k}_ce_n"]})
     out["n"] = int(max(tot["llm_n"], tot["aux_n"]))
     return out
 
@@ -279,7 +291,9 @@ def main():
     if add_slots_after_load:
         opt.add_param_group(slot_group)
         print("[stage1] slot attention group added to the resumed optimiser")
-    if step >= max_steps:
+    anneal_path, done_path = os.path.join(args.out_dir, "anneal.json"), os.path.join(args.out_dir, "done.json")
+    anneal = json.load(open(anneal_path))["start"] if args.plateau_steps and os.path.exists(anneal_path) else None
+    if step >= max_steps or (anneal is not None and step >= anneal + args.anneal_steps):
         print("already finished"); return
     meta = dict(model_id=args.model_id, slot_ckpt=os.path.abspath(args.slot_ckpt), cfg=branch_cfg(args),
                 lora_cfg=lora, args=vars(args))
@@ -319,6 +333,46 @@ def main():
                 json.dump({"step": done, key: best, "val": vals[0][0] if args.best_on == "first" else args.best_on}, f)
         set_modes(rv, bb, args)
 
+    def start_anneal(at, reason):
+        nonlocal anneal
+        anneal = at
+        with open(anneal_path, "w") as f:
+            json.dump({"start": at, "steps": args.anneal_steps, "reason": reason}, f)
+        print(f"[stage1] annealing from step {at} for {args.anneal_steps} steps ({reason})", flush=True)
+
+    def plateaued():
+        """Over the last plateau_steps neither the best val accuracy nor the lowest val CE improved enough
+        (first --val source, read back from metrics.jsonl so it survives resubmission)."""
+        key = "llm" if use_llm else "aux"
+        vname = next(n for n, _ in vals if n != "fit")
+        rs = [json.loads(l) for l in open(metrics)]
+        rs = [r for r in rs if r.get("val") == vname and r["step"] <= done]
+        past = [r for r in rs if r["step"] <= done - args.plateau_steps]
+        if not past:
+            return False
+        acc_gain = max(r.get(f"{key}_acc", -1) for r in rs) - max(r.get(f"{key}_acc", -1) for r in past)
+        ce_now = min((r[f"{key}_ce"] for r in rs if f"{key}_ce" in r), default=None)
+        ce_past = min((r[f"{key}_ce"] for r in past if f"{key}_ce" in r), default=None)
+        ce_gain = (ce_past - ce_now) if ce_now is not None and ce_past is not None else 0.0
+        return acc_gain < args.plateau_acc and ce_gain < args.plateau_ce
+
+    def lr_for(step, base):
+        if not args.plateau_steps:
+            return lr_at(step, base, args.warmup_steps, max_steps, schedule=args.lr_schedule,
+                         decay_start=args.decay_start)
+        if step < args.warmup_steps:
+            return base * (step + 1) / max(1, args.warmup_steps)
+        if anneal is not None and step >= anneal:
+            p = min(1.0, (step - anneal) / max(1, args.anneal_steps))
+            return base * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * p)))
+        return base
+
+    if args.plateau_steps:
+        if not vals:
+            raise SystemExit("--plateau_steps needs a --val source")
+        print(f"[stage1] until convergence: constant rates, anneal {args.anneal_steps} steps once val accuracy gains "
+              f"< {args.plateau_acc} and val CE gains < {args.plateau_ce} over {args.plateau_steps} steps "
+              f"(cap {max_steps})" + (f"; annealing since step {anneal}" if anneal is not None else ""))
     set_modes(rv, bb, args)
     agg, n_agg, t0, seen, done = defaultdict(float), 0, time.time(), 0, step
     drop_rng, split = random.Random(args.seed * 7919 + step), defaultdict(float)    # branch dropout draws, on/off acc
@@ -333,8 +387,7 @@ def main():
         if args.rewarm_from and args.rewarm_from <= step < args.rewarm_from + args.rewarm_steps:
             ramp = 0.1 + 0.9 * (step - args.rewarm_from + 1) / max(1, args.rewarm_steps)
         for g in opt.param_groups:
-            g["lr"] = ramp * lr_at(step, g["base"], args.warmup_steps, max_steps, schedule=args.lr_schedule,
-                                   decay_start=args.decay_start)
+            g["lr"] = ramp * lr_for(step, g["base"])
             if step < args.freeze_lora_steps and g["params"] and id(g["params"][0]) in lora_ids:
                 g["lr"] = 0.0
         for _ in range(args.grad_accum):
@@ -385,13 +438,25 @@ def main():
             print(" ".join(f"{k} {v:.4g}" if isinstance(v, float) else f"{k} {v}" for k, v in rec.items()), flush=True)
             agg.clear(); n_agg = 0
         out_of_time = budget.exhausted()
-        if vals and (done % args.val_every == 0 or done == max_steps):
+        end = min(max_steps, anneal + args.anneal_steps) if anneal is not None else max_steps
+        if vals and (done % args.val_every == 0 or done == end):
             validate()
-        if done % args.save_every == 0 or done == max_steps or out_of_time:
+            if args.plateau_steps and anneal is None and done < max_steps:
+                if done >= max_steps - args.anneal_steps:
+                    start_anneal(done, "step cap reached")
+                elif plateaued():
+                    start_anneal(done, f"val accuracy gain < {args.plateau_acc} and val CE gain < {args.plateau_ce} "
+                                       f"over {args.plateau_steps} steps")
+        if done % args.save_every == 0 or done == end or out_of_time:
             save("state.pt", True)
-        if out_of_time and done < max_steps:
+        if done >= end:
+            break
+        if out_of_time:
             print(f"time budget reached at step {done}; resubmit the same command to continue")
             return
+    if args.plateau_steps:
+        with open(done_path, "w") as f:
+            json.dump({"step": done, "anneal_start": anneal, "best": best}, f)
     save("final.pt", False)
     if not vals:
         save("best.pt", False)

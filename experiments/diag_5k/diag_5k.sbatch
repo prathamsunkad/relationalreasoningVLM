@@ -131,6 +131,23 @@ ev lfu20e1_aux     --ckpt $U --readout aux
 # H15 epoch-1 interleave and its control re-scored in the same job as lfu20e1_* (same GPU type: an exact paired comparison)
 ev lf20e1_int_rs      --ckpt $RUNS/lora_lf20e1_q_int_ft636k/best.pt
 ev lf20e1_int_ctrl_rs --ckpt $RUNS/lora_lf20e1_q_int_ctrl/best.pt --branch_off
+# Finished 50-epoch branch (Nov 25, user: 'Yes, score it'): best checkpoint (step 746k, 67.2% val) and final (750k)
+ev br746k --ckpt $RUNS/snapshots/aux_ft_q_L6_lr3e-4_ep50_step746000.pt --readout aux
+ev br750k --ckpt $RUNS/snapshots/aux_ft_q_L6_lr3e-4_ep50_final750000.pt --readout aux
+# Long LoRA-first runs (Dec 13, user: 'Yes, start scoring'): H15 (20%) / H16 (5%) at LoRA epochs 1-4, Abstractor
+# trainable, 45k / 22.5k steps. Each hybrid, the same hybrid with the branch off, and its control go in one job (same
+# GPU: an exact paired comparison). 20%: final.pt (they peaked at the end); 5%: best.pt (b) and final.pt (f).
+for e in 1 2 3 4; do
+  ev cv20e${e}_int  --ckpt $RUNS/lora_cv20e${e}_q_int_ft636k/final.pt
+  ev cv20e${e}_off  --ckpt $RUNS/lora_cv20e${e}_q_int_ft636k/final.pt --branch_off
+  ev cv20e${e}_ctrl --ckpt $RUNS/lora_cv20e${e}_q_int_ctrl/final.pt --branch_off
+  for k in b f; do
+    [ $k = b ] && c=best.pt || c=final.pt
+    ev cv5e${e}${k}_int  --ckpt $RUNS/lora_cv5e${e}_q_int_c60/$c
+    ev cv5e${e}${k}_off  --ckpt $RUNS/lora_cv5e${e}_q_int_c60/$c --branch_off
+    ev cv5e${e}${k}_ctrl --ckpt $RUNS/lora_cv5e${e}_q_int_ctrl/$c --branch_off
+  done
+done
 if [ -z "$ONLY" ] || [[ " $ONLY " == *" rules "* ]]; then
   if [ -s $D/rules.json ]; then echo "=== rules: exists, skipping"
   else echo "=== rules ($(date +%H:%M:%S))"; X python $RUNS/diag_overlap/rules.py $LIST $DATA $D/rules.json; fi
